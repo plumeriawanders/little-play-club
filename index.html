@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小小游乐部 | The Little Play Club</title>
+<meta name="description" content="A little internet playground: quizzes, photographs and small discoveries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=Noto+Serif+TC:wght@500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV: edit links here. Each link points to a section now; later point to play.html / look.html / wander.html -->
+<header class="nav">
+  <a class="logo" href="#top" aria-label="小小游乐部 home"><span>小小<br>游乐部</span></a>
+  <nav>
+    <a href="#play" class="n-play"><b>玩</b> Play</a>
+    <a href="#look" class="n-look"><b>看</b> Look</a>
+    <a href="#wander" class="n-wander"><b>逛</b> Wander</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-title">
+      <p class="hand">welcome, come in and sit anywhere ~</p>
+      <h1>
+        <span class="zh a">小小</span>
+        <span class="zh b">游乐部</span>
+        <span class="en">The Little<br>Play Club</span>
+      </h1>
+      <p class="lede">一个小小的网络游乐场,装着测验、照片和一些路上捡到的好东西。<br>
+        A tiny internet playground with quizzes, photographs and things picked up along the way.</p>
+
+      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+        <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text font-size="11" letter-spacing="2.4" fill="currentColor" font-family="Bagel Fat One, sans-serif"><textPath href="#circ">PLAY • LOOK • WANDER • MEMBER •</textPath></text>
+        <text x="60" y="66" text-anchor="middle" font-size="17" fill="currentColor" font-family="ZCOOL KuaiLe, sans-serif">会员</text>
+      </svg>
+    </div>
+
+    <!-- Interactive moment: tiny mission generator -->
+    <aside class="draw" aria-live="polite">
+      <svg class="doodle sun" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="15" fill="#F7D95B" stroke="#2a2118" stroke-width="3"/><g stroke="#2a2118" stroke-width="3" stroke-linecap="round"><path d="M40 6v10M40 64v10M6 40h10M64 40h10M16 16l7 7M57 57l7 7M64 16l-7 7M23 57l-7 7"/></g><circle cx="35" cy="38" r="2" fill="#2a2118"/><circle cx="45" cy="38" r="2" fill="#2a2118"/><path d="M34 45q6 5 12 0" fill="none" stroke="#2a2118" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <div class="card" id="card">
+        <small class="hand">今日小任务 · today's tiny mission</small>
+        <p class="zh-q" id="mission-zh">按下按钮,抽一张。</p>
+        <p class="en-q" id="mission-en">Press the button. Draw a card.</p>
+      </div>
+      <button class="btn" id="drawBtn" type="button">抽一张 Draw one</button>
+    </aside>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div><span>今天也要好好玩 ✦ play on ✦ 慢慢逛 ✦ wander slow ✦ 看光影 ✦ look twice ✦</span><span>今天也要好好玩 ✦ play on ✦ 慢慢逛 ✦ wander slow ✦ 看光影 ✦ look twice ✦</span></div>
+  </div>
+
+  <!-- PLAY -->
+  <section class="play" id="play">
+    <div class="sec-head">
+      <h2><span class="zh">玩</span> Play</h2>
+      <p>Quizzes, personality tests and small generators. No login, no score, just vibes.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile t1" href="soda.html">
+        <span class="tag">测验 quiz</span>
+        <strong>你是哪一款汽水?</strong>
+        <em>Which soda are you?</em>
+      </a>
+      <button class="tile t2" data-soon>
+        <span class="tag">生成器 generator</span>
+        <strong>替你的周末取个歌名</strong>
+        <em>Name your weekend like a song</em>
+      </button>
+      <button class="tile t3" data-soon>
+        <span class="tag">性格 personality</span>
+        <strong>你的小确幸属于哪一种?</strong>
+        <em>What's your kind of small joy?</em>
+      </button>
+    </div>
+  </section>
+
+  <!-- LOOK -->
+  <section class="look" id="look">
+    <div class="sec-head">
+      <h2><span class="zh">看</span> Look</h2>
+      <p>A slow gallery of light, corners and ordinary afternoons.</p>
+    </div>
+    <div class="polaroids">
+      <!-- To use a real photo: replace the .photo div with <img src="images/your-photo.jpg" alt="..."> -->
+      <figure class="pol p1"><div class="photo" style="--c:#F7D95B"></div><figcaption>午后的窗 <span class="hand">afternoon window</span></figcaption></figure>
+      <figure class="pol p2"><div class="photo" style="--c:#2F5BFF"></div><figcaption>骑楼 <span class="hand">arcade shade</span></figcaption></figure>
+      <figure class="pol p3"><div class="photo" style="--c:#E35B4F"></div><figcaption>红色塑胶椅 <span class="hand">the red chair</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- WANDER -->
+  <section class="wander" id="wander">
+    <div class="sec-head">
+      <h2><span class="zh">逛</span> Wander</h2>
+      <p>Discoveries, local gems, songs on repeat and small sparks.</p>
+    </div>
+    <ul class="index">
+      <li><a href="#" data-soon><span class="kind">音乐 music</span><span class="ttl">最近一直循环的歌</span><span class="note">songs on repeat, updated whenever the loop changes</span></a></li>
+      <li><a href="#" data-soon><span class="kind">颜色 colour</span><span class="ttl">本周的颜色</span><span class="note">one colour I kept noticing, with a palette</span></a></li>
+      <li><a href="#" data-soon><span class="kind">字 words</span><span class="ttl">本周读到的一句话</span><span class="note">a quote I read this week and kept thinking about</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p class="hand">thanks for stopping by ♡</p>
+  <p>© 2026 小小游乐部 The Little Play Club</p>
+</footer>
+
+<div class="toast" id="toast" role="status">快了!Coming soon ✦</div>
+<script src="script.js"></script>
+</body>
+</html>
