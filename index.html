@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小小游乐部 | The Little Play Club</title>
+<meta name="description" content="A little place to play, look and wander.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Gaegu:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Reusable doodles -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flower" viewBox="0 0 100 100"><g fill="currentColor" stroke="#2a2118" stroke-width="2.5"><circle cx="50" cy="22" r="19"/><circle cx="76" cy="41" r="19"/><circle cx="66" cy="72" r="19"/><circle cx="34" cy="72" r="19"/><circle cx="24" cy="41" r="19"/></g><circle cx="50" cy="50" r="15" fill="#F7D95B" stroke="#2a2118" stroke-width="2.5"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z" fill="currentColor" stroke="#2a2118" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="小小游乐部 home"><span class="lz">小小游乐部</span><span class="le">The Little Play Club</span></a>
+  <nav>
+    <a href="#play">PLAY</a><a href="#look">LOOK</a><a href="#wander">WANDER</a><a href="#" data-soon>ABOUT</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- INTRO: firefly forest. Move your cursor (or finger) to light up discoveries -->
+  <section class="intro" id="intro" aria-label="Welcome">
+    <div class="trees" id="trees" aria-hidden="true"></div>
+    <div class="intro-text">
+      <h2 class="hello">Hello there.</h2>
+      <p class="hello-zh">你好呀,欢迎来到小小游乐部</p>
+      <p class="follow">Follow the little light to find our discoveries.<br>跟着萤火虫,去找找看。</p>
+    </div>
+    <!-- Edit positions with left/top. --r is the tilt. -->
+    <a class="disc" href="#play" style="left:22%;top:66%;--r:-6deg"><svg viewBox="0 0 64 64" fill="none" stroke="#F7D95B" stroke-width="3" stroke-linecap="round"><rect x="4" y="16" width="56" height="34" rx="16"/><path d="M18 27v12M12 33h12"/><circle cx="44" cy="29" r="2"/><circle cx="51" cy="36" r="2"/></svg>Play 玩</a>
+    <a class="disc" href="#look" style="left:74%;top:44%;--r:5deg"><svg viewBox="0 0 64 64" fill="none" stroke="#F7D95B" stroke-width="3" stroke-linejoin="round"><rect x="4" y="18" width="56" height="36" rx="8"/><path d="M20 18v-6h18v6"/><circle cx="32" cy="36" r="11"/><circle cx="32" cy="36" r="4"/></svg>Look 看</a>
+    <a class="disc" href="#wander" style="left:50%;top:76%;--r:-3deg"><svg viewBox="0 0 64 64" fill="none" stroke="#F7D95B" stroke-width="3" stroke-linejoin="round"><circle cx="32" cy="32" r="26"/><path d="M44 20L36 36 20 44l8-16z"/></svg>Wander 逛</a>
+    <a class="disc egg" href="#" data-secret style="left:90%;top:16%;--r:12deg"><svg viewBox="0 0 24 24"><use href="#star" style="color:#F2B6C6"/></svg></a>
+    <a class="disc egg" href="#" data-secret style="left:9%;top:88%;--r:-10deg"><svg viewBox="0 0 80 80"><g stroke="#2a2118" stroke-width="3"><circle cx="22" cy="58" r="14" fill="#E35B4F"/><circle cx="58" cy="54" r="14" fill="#E35B4F"/><path d="M40 8Q30 30 22 52M40 8Q52 24 58 48" fill="none" stroke="#F9F6EB"/></g></svg></a>
+    <canvas id="fly" aria-hidden="true"></canvas>
+    <a class="scroll-hint" href="#main">or just scroll 往下逛 ↓</a>
+  </section>
+  <section class="hero" id="main">
+    <div class="hero-text">
+      <h1><span class="l1">A little place</span><span class="l2">to play,</span><span class="l3">look &amp; wander.</span></h1>
+      <svg class="uline" viewBox="0 0 300 16" aria-hidden="true"><path d="M4 10C60 2 120 14 180 6S270 8 296 4" fill="none" stroke="#F7D95B" stroke-width="6" stroke-linecap="round"/></svg>
+      <p class="lede">奇奇怪怪的想法,有趣的小发现,<br>还有一些不需要理由的快乐。</p>
+      <span class="est">EST.<em>whenever</em></span>
+    </div>
+
+    <div class="hero-art">
+      <p class="tag-hand">Play. Discover. Daydream.</p>
+      <svg class="cherry" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#2a2118" stroke-width="2.5" stroke-linecap="round"><path d="M40 8Q30 30 22 52M40 8Q52 24 58 48" fill="none"/><circle cx="22" cy="58" r="14" fill="#E35B4F"/><circle cx="58" cy="54" r="14" fill="#E35B4F"/><path d="M40 8q16-8 26 2-14 6-26-2" fill="#5B9A55"/></g></svg>
+
+      <figure class="photo-big">
+        <!-- Replace .sky with <img src="images/hero.jpg" alt="..."> to use your own photo -->
+        <div class="sky"></div>
+        <i class="tape y"></i><i class="tape g"></i>
+      </figure>
+
+      <svg class="flower f-blue" viewBox="0 0 100 100" aria-label="smiling flower"><use href="#flower" style="color:#2F5BFF"/><circle cx="42" cy="48" r="2.5" fill="#2a2118"/><circle cx="58" cy="48" r="2.5" fill="#2a2118"/><path d="M43 55q7 6 14 0" fill="none" stroke="#2a2118" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <svg class="flower f-pink" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower" style="color:#F2B6C6"/></svg>
+      <svg class="flower f-pink2" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower" style="color:#F2B6C6"/></svg>
+      <svg class="flower f-red" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower" style="color:#E35B4F"/></svg>
+
+      <svg class="girl" viewBox="0 0 120 200" aria-hidden="true"><g stroke="#2a2118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 68L12 60M76 68l32-10M52 134l-6 42M72 134l12 28" fill="none" stroke-width="4"/><circle cx="60" cy="32" r="24" fill="#2a2118"/><circle cx="60" cy="40" r="18" fill="#FDE6D3"/><path d="M42 62h36l6 40H36z" fill="#E35B4F"/><path d="M38 100h44l14 34H24z" fill="#2F5BFF"/><ellipse cx="44" cy="180" rx="10" ry="5" fill="#2a2118"/><ellipse cx="88" cy="166" rx="10" ry="5" fill="#2a2118"/><path d="M42 12q-10 4-10 12 8-2 12-4z" fill="#fff"/></g><circle cx="54" cy="40" r="2" fill="#2a2118"/><circle cx="67" cy="40" r="2" fill="#2a2118"/><path d="M55 47q5 4 10 0" fill="none" stroke="#2a2118" stroke-width="2.5" stroke-linecap="round"/></svg>
+
+      <button class="cat-btn" id="cat" type="button" aria-label="Say hi to the cat">
+        <span class="bubble" id="bubble">Hi!</span>
+        <svg viewBox="0 0 110 80" aria-hidden="true"><g stroke="#2a2118" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#fffaf0"><path d="M20 70Q12 44 36 40h38q20 4 18 30z"/><path d="M92 66q14-4 8-20" fill="none"/><circle cx="34" cy="30" r="20"/><path d="M18 18L16 2l14 10z" fill="#2a2118"/><path d="M50 18l2-16-14 10z"/><path d="M42 12q12 4 8 14-8 0-8-14" fill="#2a2118"/></g><circle cx="27" cy="30" r="2.2" fill="#2a2118"/><circle cx="40" cy="30" r="2.2" fill="#2a2118"/><path d="M32 37h4l-2 3z" fill="#E35B4F"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="cats" aria-label="Sections">
+    <a class="cat c-play" href="#play"><div><h2>PLAY!</h2><p>Take a quiz.<br>Make something silly.</p></div>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#2a2118" stroke-width="2.5" stroke-linecap="round"><rect x="4" y="16" width="56" height="34" rx="16" fill="#2F5BFF"/><path d="M18 27v12M12 33h12" stroke="#F9F6EB" stroke-width="4"/><circle cx="44" cy="29" r="3.5" fill="#F7D95B"/><circle cx="51" cy="36" r="3.5" fill="#E35B4F"/></g></svg></a>
+    <a class="cat c-look" href="#look"><div><h2>LOOK!</h2><p>Little things<br>worth noticing.</p></div>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#2a2118" stroke-width="2.5"><rect x="4" y="18" width="56" height="36" rx="8" fill="#2F5BFF"/><rect x="20" y="12" width="18" height="8" rx="3" fill="#2F5BFF"/><circle cx="32" cy="36" r="12" fill="#F9F6EB"/><circle cx="32" cy="36" r="6" fill="#2F5BFF"/></g></svg></a>
+    <a class="cat c-wander" href="#wander"><div><h2>WANDER!</h2><p>Follow a little curiosity.<br>You never know where<br>you'll end up.</p></div>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#2a2118" stroke-width="2.5" stroke-linejoin="round"><circle cx="32" cy="32" r="26" fill="#F9F6EB"/><path d="M44 20L36 36 20 44l8-16z" fill="#E35B4F"/><circle cx="32" cy="32" r="3" fill="#2a2118"/></g></svg></a>
+  </section>
+
+  <section class="block" id="play">
+    <div class="rule"><h2>PLAY</h2><i></i><a href="soda.html">ALL QUIZZES +</a></div>
+    <div class="play-grid">
+      <aside class="draw" aria-live="polite">
+        <div class="card" id="card">
+          <small class="hand">今日小任务 · today's tiny mission</small>
+          <p class="zh-q" id="mission-zh">按下按钮,抽一张。</p>
+          <p class="en-q" id="mission-en">Press the button. Draw a card.</p>
+        </div>
+        <button class="btn" id="drawBtn" type="button">抽一张 Draw one</button>
+      </aside>
+      <a class="soda" href="soda.html">
+        <span class="tag">测验 quiz</span>
+        <strong>你是哪一款汽水?</strong>
+        <em>Which soda are you?</em>
+        <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star" style="color:#F7D95B"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" id="look">
+    <div class="rule"><h2>A FEW MOMENTS</h2><i></i><a href="#" data-soon>VIEW ALL →</a></div>
+    <!-- Replace each .thumb with <figure class="thumb"><img src="images/01.jpg" alt="..."></figure> -->
+    <div class="strip">
+      <figure class="thumb" style="--c:#F7D95B"></figure>
+      <figure class="thumb" style="--c:#2F5BFF"></figure>
+      <figure class="thumb" style="--c:#F2B6C6"></figure>
+      <figure class="thumb" style="--c:#8FC3F5"></figure>
+      <figure class="thumb" style="--c:#E35B4F"></figure>
+    </div>
+  </section>
+
+  <section class="block" id="wander">
+    <div class="rule"><h2>WANDER</h2><i></i><a href="#" data-soon>VIEW ALL →</a></div>
+    <ul class="index">
+      <li><a href="#" data-soon><span class="kind">音乐 music</span><span class="ttl">最近一直循环的歌</span><span class="note">songs on repeat, updated whenever the loop changes</span></a></li>
+      <li><a href="#" data-soon><span class="kind">颜色 colour</span><span class="ttl">本周的颜色</span><span class="note">one colour I kept noticing, with a palette</span></a></li>
+      <li><a href="#" data-soon><span class="kind">字 words</span><span class="ttl">本周读到的一句话</span><span class="note">a quote I read this week and kept thinking about</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer><span>Made of little curiosities ♡</span><span>NO RULES, JUST WANDER</span></footer>
+<div class="toast" id="toast" role="status">快了!Coming soon ✦</div>
+<script src="script.js"></script>
+<script src="intro.js"></script>
+</body>
+</html>
