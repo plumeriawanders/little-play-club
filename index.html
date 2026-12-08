@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="小小游乐部 The Little Play Club: a little place to play, look and wander.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍒%3C/text%3E%3C/svg%3E">
+<title>小小游乐部 | The Little Play Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Chewy&family=Noto+Sans+TC:wght@500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{--butter:#F7D95B;--tomato:#E35B4F;--cobalt:#2F5BFF;--cream:#F9F0DE;--pink:#F2B6C6;--bg:#F9F0DE;--ink:#2a2118;--paper:#FFFBF1;
+--en:"Chewy","ZCOOL KuaiLe",cursive;--zh:"ZCOOL KuaiLe","Noto Sans TC",sans-serif;--body:"DM Sans","Noto Sans TC",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1833;--ink:#F9F0DE;--paper:#2b2450}}
+:root[data-theme="dark"]{--bg:#1d1833;--ink:#F9F0DE;--paper:#2b2450}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:linear-gradient(#BFD9EA 0,#F7D95B 26%,#F7CB3C 62%,#F4B52A 100%);color:#2a2118;font-family:var(--body);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+/* film grain over everything, like the moodboard */
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.55;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* UI */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:flex-end;align-items:flex-start;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(14px,4vw,44px) 0}
+.tools{display:flex;gap:8px}
+.tools button{height:36px;min-width:36px;padding:0 13px;border-radius:99px;border:1.5px solid #2a2118;background:rgba(255,251,241,.85);color:#2a2118;font:700 .76rem var(--body);transition:transform .15s,background .15s}
+.tools button:hover{transform:translateY(-2px) rotate(-2deg);background:#fff}
+.tools [aria-pressed=true]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.infocard{position:fixed;z-index:25;right:clamp(14px,4vw,44px);top:calc(62px + env(safe-area-inset-top,0px));width:min(300px,88vw);padding:16px 18px;background:var(--paper);color:var(--ink);border-radius:18px 18px 4px 18px;box-shadow:0 10px 30px rgba(120,60,0,.25);font-size:.88rem;line-height:1.6}
+.infocard p+p{margin-top:6px}.infocard[hidden]{display:none}
+/* ONE brand lockup: solid colour, one clean offset shadow, widths matched */
+.lockup{position:fixed;left:0;right:0;top:calc(12px + env(safe-area-inset-top,0px));z-index:10;display:flex;justify-content:center;pointer-events:none;--fs:clamp(2.6rem,min(6.4vw,8.4vh),4.8rem)}
+.lk{position:relative;display:flex;flex-direction:column;align-items:center}
+.lockup .zh{display:block;white-space:nowrap;font:400 var(--fs)/1 var(--zh);color:var(--tomato);text-shadow:3px 3px 0 var(--cream),5px 6px 0 rgba(42,33,24,.18)}
+.lockup .en{display:block;white-space:nowrap;font:400 calc(var(--fs)*.43)/1.1 var(--en);color:var(--cobalt);margin-top:2px;letter-spacing:.02em;text-shadow:2px 2px 0 var(--cream),3px 4px 0 rgba(42,33,24,.18)}
+.lockup [data-split] span{display:inline-block;pointer-events:auto;transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.lockup [data-split] span:hover{transform:translateY(-6px) rotate(calc(var(--r,0deg)*-1.6)) scale(1.08)}
+.sp{position:absolute;width:clamp(14px,2vw,22px);color:#fff;animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{transform:scale(.7) rotate(-10deg);opacity:.6}to{transform:scale(1.15) rotate(10deg);opacity:1}}
+.say{position:fixed;z-index:12;left:clamp(20px,5vw,84px);top:48%;width:min(24vw,290px);transform:rotate(-2deg);pointer-events:none}
+.say h2{font:400 clamp(1.3rem,2.1vw,2rem)/1.2 var(--en);color:#8A4A33}
+.say h2 span{background:linear-gradient(transparent 60%,var(--pink) 60% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em}
+.say p{margin-top:8px;font:400 clamp(.95rem,1.25vw,1.15rem)/1.5 var(--zh);color:#8A4A33;opacity:.9}
+.psst.m{display:none;font:700 .62rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--tomato);margin-bottom:2px}
+.psst.d{position:fixed;right:clamp(20px,6vw,100px);top:62%;z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:400 clamp(1.15rem,1.8vw,1.55rem)/1.1 var(--en);color:var(--cobalt);transform:rotate(4deg);animation:nudge 2.6s ease-in-out infinite;pointer-events:none}
+.psst.d svg{width:52px;color:var(--cobalt)}
+@keyframes nudge{50%{transform:rotate(2deg) translateY(-5px)}}
+
+/* THE GUMBALL MACHINE (all coordinates are in a 480 x 830 design box) */
+.stage{position:fixed;inset:0;--px:0;--py:0;--f:1}
+.rig{position:absolute;left:50%;top:var(--top,120px);width:480px;height:830px;margin-left:-240px;transform:scale(var(--k,.7));transform-origin:50% 0}
+.dome{position:absolute;left:145px;top:0;width:190px;height:62px;border-radius:95px 95px 8px 8px/62px 62px 8px 8px;background:linear-gradient(#FCE57F,#F0BC22);box-shadow:inset -10px -6px 14px rgba(170,100,0,.3)}
+.globe{position:absolute;left:20px;top:44px;width:440px;height:440px;border-radius:50%;border:7px solid rgba(118,184,240,.85);background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.2),transparent 62%);box-shadow:inset 0 0 40px rgba(70,140,230,.5),0 18px 40px rgba(150,80,0,.2)}
+.globe::before{content:"";position:absolute;inset:14px;border-radius:50%;border:5px solid transparent;border-left-color:rgba(255,255,255,.7);border-top-color:rgba(255,255,255,.28);transform:rotate(-14deg);pointer-events:none;z-index:6}
+.neck{position:absolute;left:90px;top:466px;width:300px;height:46px;border-radius:24px 24px 6px 6px;background:linear-gradient(#FCE57F,#E7B51C);box-shadow:inset 0 -6px 10px rgba(170,100,0,.3)}
+.body{position:absolute;left:60px;top:500px;width:360px;height:420px;border-radius:30px 30px 0 0;background:linear-gradient(#F8C9D6,#F2B6C6 35%,#EA5F95);box-shadow:inset 0 5px 0 rgba(255,255,255,.6),inset 0 0 0 2px rgba(255,255,255,.2)}
+.knob{position:absolute;left:105px;top:28px;width:150px;height:52px;border:0;border-radius:12px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 7px),linear-gradient(#fff,#cfd7e6 55%,#f3f6fb);box-shadow:0 5px 0 rgba(120,60,90,.35),inset 0 2px 0 #fff;transition:transform .5s cubic-bezier(.4,1.6,.5,1)}
+.knob:hover{transform:rotate(-4deg)}.knob.turn{transform:rotate(180deg)}
+.knoblbl{position:absolute;left:0;right:0;top:88px;text-align:center;font:700 .5rem var(--body);letter-spacing:.34em;color:rgba(255,255,255,.9)}
+.plate{position:absolute;left:105px;top:116px;width:150px;height:250px;border:4px solid #EAF2FB;border-radius:18px;background:linear-gradient(#2F5BFF,#2142C9);overflow:hidden;padding:0;text-align:left;box-shadow:0 6px 12px rgba(120,30,70,.3)}
+.lcd{position:absolute;left:0;right:0;top:0;height:calc(100% - 112px);display:flex;align-items:center;padding:0 14px;font:400 19px/1.18 var(--en);color:#BFD9EA}
+.chute{position:absolute;left:0;right:0;bottom:0;height:112px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(191,217,234,.6) 6px 8px);border-top:3px solid #EAF2FB;background-color:#1a37b0;box-shadow:inset 0 10px 14px rgba(0,0,40,.4)}
+
+/* balls */
+.b{position:absolute;width:calc(var(--d)*1px);height:calc(var(--d)*1px);border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.28),transparent 42%),var(--c);animation:bob var(--t,4s) ease-in-out infinite alternate;z-index:2;display:grid;place-items:center}
+.b.d{pointer-events:none}
+.b b{font:400 calc(var(--d)*.4px) var(--zh);color:#F9F0DE}
+@keyframes bob{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(4px) rotate(4deg)}}
+.b:not(.d):hover,.b:not(.d):focus-visible{animation:wob .6s ease-in-out infinite;z-index:7;filter:drop-shadow(0 0 12px rgba(255,255,255,.9))}
+@keyframes wob{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.eye{background:radial-gradient(circle at 34% 28%,#fff,#F1ECE4 70%)}
+.iris{position:relative;width:46%;height:46%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#7a95ff,#2F3FB5 55%,#161a66);display:grid;place-items:center;animation:blink 6s infinite;transition:translate .08s}
+.iris i{width:44%;height:44%;border-radius:50%;background:#0a0a1f}
+@keyframes blink{0%,94%,100%{scale:1 1}97%{scale:1 .08}}
+.tip{position:absolute;left:50%;bottom:100%;transform:translate(-50%,6px) scale(.8);opacity:0;background:var(--cream);color:#2a2118;font:400 14px var(--en);padding:2px 12px;border-radius:99px;box-shadow:0 4px 10px rgba(0,0,0,.2);white-space:nowrap;pointer-events:none;transition:.2s;z-index:9}
+.b:hover .tip,.b:focus-visible .tip{opacity:1;transform:translate(-50%,-2px) scale(1)}
+.b.fly{position:fixed;z-index:60;margin:0;animation:none;pointer-events:none}.b.fly .tip{display:none}
+
+/* floaters */
+.fl{position:absolute;left:var(--x);top:var(--y);width:calc(var(--s)*var(--f)*1px);aspect-ratio:1;margin:-30px 0 0 -30px;padding:0;border:0;background:none;translate:calc(var(--px)*var(--dp)*1px) calc(var(--py)*var(--dp)*1px);z-index:5}
+.fl svg{display:block;width:100%;height:100%;overflow:visible;animation:fl var(--t,5s) ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(-9px) rotate(-8deg)}to{transform:translateY(9px) rotate(8deg)}}
+.fl:hover svg,.fl.pop svg{animation:wob .6s ease-in-out}
+.fl.dec{pointer-events:none;z-index:4}
+.dot{position:fixed;width:10px;height:10px;border-radius:50%;z-index:70;pointer-events:none}
+
+/* wipe + page */
+.wipe{position:fixed;inset:0;z-index:80;display:none;pointer-events:none}.wipe.go{display:block;pointer-events:auto}
+.wipe i{position:absolute;inset:0;background:var(--c);transform:translateY(101%);animation:wipe 1.3s cubic-bezier(.7,0,.3,1) both;animation-delay:calc(var(--i)*.08s)}
+.wipe p{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;font:400 clamp(2rem,7vw,3.6rem) var(--en);color:#2a2118;opacity:0;animation:wt 1.3s ease both;animation-delay:.24s}
+.wipe p span{width:64px;height:64px;border-radius:50%;background:var(--tomato);animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.25)}}
+@keyframes wipe{0%{transform:translateY(101%)}42%,58%{transform:translateY(0)}100%{transform:translateY(-101%)}}
+@keyframes wt{0%,35%{opacity:0}45%,58%{opacity:1}70%,100%{opacity:0}}
+/* STAGE 2: inside pages */
+.page{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.page[hidden]{display:none}
+.pbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:calc(12px + env(safe-area-inset-top,0px)) clamp(14px,4vw,44px) 10px;background:var(--bg)}
+.home{height:40px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 .82rem var(--body);transition:transform .15s}
+.home:hover{transform:translateX(-3px) rotate(-2deg)}
+.pnav{display:flex;gap:4px;flex-wrap:wrap}
+.pnav button{height:36px;padding:0 14px;border-radius:99px;border:0;background:transparent;color:var(--ink);font:700 .78rem var(--body)}
+.pnav button:hover{background:rgba(127,127,127,.2)}
+.pnav button[aria-current=page]{background:var(--c);color:var(--cc)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(16px,4vw,48px) clamp(20px,6vw,90px) 8px}
+.phead h2{font:400 clamp(3.6rem,13vw,7.5rem)/.95 var(--en);color:var(--ink)}
+.phead h2 small{display:block;font:400 .3em var(--zh);color:var(--c);margin-top:8px}
+.pintro{max-width:34em;margin-top:14px;font-size:1.02rem;line-height:1.8}
+.pball{flex:none;width:clamp(96px,22vw,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.3),transparent 42%),var(--c);display:grid;place-items:center;font:400 clamp(2.6rem,9vw,5.4rem) var(--zh);color:var(--cc);animation:bob 4s ease-in-out infinite alternate}
+.pball:hover{animation:wob .6s ease-in-out infinite}
+.pball.eye{background:radial-gradient(circle at 34% 28%,#fff,#F1ECE4 70%)}
+.grid{display:grid;gap:18px;padding:22px clamp(20px,6vw,90px) 30px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cd{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:180px;padding:22px;border:0;border-radius:24px 24px 24px 6px;background:var(--c);color:var(--t,#2a2118);text-align:left;font:inherit;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;box-shadow:0 8px 18px rgba(120,60,0,.14)}
+.cd:nth-child(3n+1){--r:-1.2deg}.cd:nth-child(3n+2){--r:1deg;margin-top:14px}.cd:nth-child(3n){--r:-.5deg}
+.cd:hover,.cd:focus-visible{transform:rotate(0) translateY(-6px);box-shadow:0 16px 26px rgba(120,60,0,.22)}
+.cd .tg{font:700 .6rem var(--body);letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.55);color:#2a2118;padding:3px 10px;border-radius:99px}
+.cd h3{font:400 1.65rem/1.1 var(--en);margin-top:6px;font-weight:400}
+.cd .z{font:400 1.05rem var(--zh);opacity:.85}
+.cd p{font-size:.88rem;line-height:1.6;margin-top:4px}
+.cd .wh{margin-top:auto;padding-top:8px;font:700 .64rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.cd.sealed::after{content:"";position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--tomato);box-shadow:inset -4px -5px 8px rgba(0,0,0,.2)}
+.gal{columns:3 230px;column-gap:18px;padding:22px clamp(20px,6vw,90px) 30px}
+.ph{break-inside:avoid;display:block;width:100%;margin:0 0 22px;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ph:nth-child(even){transform:rotate(1.2deg)}.ph:nth-child(odd){transform:rotate(-1deg)}
+.ph:hover,.ph:focus-visible{transform:rotate(0) scale(1.03)}
+.ph i{display:block;aspect-ratio:var(--a);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.4),transparent 45%),var(--c);border-radius:6px;box-shadow:0 8px 18px rgba(120,60,0,.18)}
+.ph b{display:block;margin-top:8px;font:400 1.15rem var(--en)}
+.ph span{font:700 .64rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.snote{margin:0 clamp(20px,6vw,90px);font:700 .66rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.pfoot{display:flex;gap:12px;flex-wrap:wrap;padding:18px clamp(20px,6vw,90px) calc(60px + env(safe-area-inset-bottom,0px))}
+.pfoot button{height:46px;padding:0 24px;border-radius:99px;border:0;background:var(--c);color:var(--cc);font:400 1.2rem var(--en);transition:transform .15s}
+.pfoot button+button{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font:700 .82rem var(--body)}
+.pfoot button:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.lb{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(42,33,24,.84);padding:20px}
+.lb[hidden]{display:none}
+.lb figure{width:min(520px,78vw);color:#F9F0DE}
+.lbimg{width:100%;max-height:68vh;aspect-ratio:var(--a);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.4),transparent 45%),var(--c);border-radius:8px}
+.lb figcaption{margin-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.lb figcaption b{font:400 1.5rem var(--en)}.lb figcaption span{font:700 .68rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.lb button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:#2a2118;font:700 1.5rem/1 var(--body)}
+.lbx{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top,0px))}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:95;transform:translate(-50%,30px) rotate(-1.5deg);opacity:0;pointer-events:none;background:var(--tomato);color:#2a2118;font:400 1.1rem var(--en);padding:8px 20px;border-radius:99px;box-shadow:0 8px 18px rgba(120,60,0,.25);transition:.35s cubic-bezier(.3,1.6,.5,1)}
+.toast.show{opacity:1;transform:translate(-50%,0) rotate(-1.5deg)}
+/* PLAY: quizzes + game */
+.qz{position:fixed;inset:0;z-index:62;background:var(--bg);color:var(--ink);overflow-y:auto;display:flex;flex-direction:column}
+.qz[hidden]{display:none}
+.qz header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) clamp(14px,4vw,44px) 10px}
+.qx{height:40px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 .82rem var(--body)}
+.qdots{display:flex;gap:8px}.qdots i{width:14px;height:14px;border-radius:50%;background:rgba(127,127,127,.3);transition:.3s cubic-bezier(.3,1.6,.5,1)}
+.qdots .on{background:var(--tomato);transform:scale(1.3)}.qdots .done{background:var(--tomato)}
+.qbody{width:min(640px,100%);margin:0 auto;padding:clamp(16px,4vw,40px) clamp(20px,5vw,40px) 60px;animation:qpop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes qpop{from{transform:translateY(16px) scale(.98);opacity:0}}
+.qk{font:700 .66rem var(--body);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.qq{font:400 clamp(1.9rem,6vw,3rem)/1.12 var(--en);margin:10px 0 24px}
+.qo{display:block;width:100%;text-align:left;margin-bottom:12px;padding:15px 20px;border:2px solid rgba(127,127,127,.35);border-radius:18px;background:var(--paper);color:var(--ink);font:400 1.15rem/1.3 var(--en);cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.qo:nth-child(odd){--r:-.6deg}.qo:nth-child(even){--r:.6deg}
+.qo:hover,.qo:focus-visible{background:var(--butter);color:#2a2118;transform:rotate(0) translateX(6px)}
+.qo.pk{background:var(--tomato);color:#2a2118;transform:scale(.97)}
+.qo small{display:block;margin-top:2px;font:400 .85rem var(--zh);opacity:.7}
+.rc{padding:38px 26px;border-radius:70px 70px 24px 24px;text-align:center;background:var(--rb);color:var(--rf);box-shadow:0 12px 28px rgba(120,60,0,.2);outline:2px solid rgba(127,127,127,.25);transform:rotate(-1.2deg)}
+.rc small{font:700 .66rem var(--body);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.rc h3{font:400 clamp(2.4rem,9vw,4rem)/1.05 var(--en);margin:8px 0 2px}
+.rc .z{font:400 1.4rem var(--zh);opacity:.9}
+.rc p{margin-top:14px;font-size:1rem;line-height:1.7}
+.ra{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;justify-content:center}
+.ra button{height:46px;padding:0 24px;border-radius:99px;border:0;background:var(--tomato);color:#2a2118;font:400 1.15rem var(--en);transition:transform .15s}
+.ra button:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.ra button:nth-child(2){background:var(--pink)}
+.ra button:nth-child(3){background:transparent;border:1.5px solid var(--ink);color:var(--ink);font:700 .82rem var(--body)}
+.hud{display:flex;justify-content:space-between;font:400 1.5rem var(--en)}
+.arena{position:relative;height:min(58vh,440px);margin-top:12px;border-radius:26px;background:linear-gradient(#BFD9EA,#F7D95B);overflow:hidden;touch-action:manipulation;cursor:crosshair}
+.gb{position:absolute;top:0;width:var(--d);height:var(--d);border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.35),transparent 42%),var(--c);will-change:transform}
+.gb.eye{background:radial-gradient(circle at 34% 28%,#fff,#F1ECE4 70%);display:grid;place-items:center}
+/* THE LITTLE TOWN */
+.town{padding:10px clamp(14px,5vw,90px) 10px;max-width:1000px;margin:0 auto}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tbar button,.tenter{height:38px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(127,127,127,.45);background:var(--paper);color:var(--ink);font:700 .78rem var(--body);cursor:pointer}
+.tbar b{margin-left:4px;color:var(--tomato)}
+.thint{font-size:.85rem;opacity:.7;margin-bottom:8px}
+.tmap{position:relative;border-radius:28px;background:radial-gradient(circle at 50% 40%,#FFF6E4,#F7D95B55 70%);padding:6px}
+#tsvg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
+.tenter{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--butter);color:#2a2118;border-color:#2a2118}
+.tenter[hidden]{display:none}
+.bg{cursor:pointer;transition:transform .2s}.bg:hover{transform:translateY(-3px)}.bg:focus-visible{outline:none;filter:drop-shadow(0 0 5px #2F5BFF)}
+.fd{opacity:0;transition:opacity .4s;pointer-events:none;filter:drop-shadow(0 0 4px #fff)}.fd.on{opacity:1}.fd.on use{animation:tw 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.lg{transform-box:fill-box;transform-origin:50% 0}
+.walking .l1{animation:leg .28s ease-in-out infinite alternate}.walking .l2{animation:leg .28s ease-in-out infinite alternate-reverse}.walking #avb{animation:hop .28s ease-in-out infinite alternate}
+@keyframes leg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}@keyframes hop{to{transform:translateY(-2px)}}
+.tpad{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tpad button{height:48px;border-radius:14px;border:0;background:var(--pink);color:#2a2118;font:700 1.3rem var(--body)}
+@media(hover:none),(max-width:700px){.tpad{display:grid}}
+.tq{margin-top:12px;display:grid;gap:8px}.tq[hidden]{display:none}
+.qr{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--paper);border:1.5px solid rgba(127,127,127,.3)}
+.qr i,.sk i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 1.4rem var(--zh);font-style:normal;color:#2a2118;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.4),transparent 42%),var(--c);opacity:.35}
+.qr.on i,.sk.on i{opacity:1}
+.qr b{display:block;font:400 1.15rem var(--en)}.qr small{font-size:.8rem;opacity:.75}
+.qr .bar{height:6px;border-radius:9px;background:rgba(127,127,127,.25);margin-top:5px;overflow:hidden}.qr .bar u{display:block;height:100%;background:var(--tomato)}
+.tm{position:fixed;inset:0;z-index:55;background:rgba(42,33,24,.55);display:grid;place-items:center;padding:16px}.tm[hidden]{display:none}
+.tmc{position:relative;width:min(440px,100%);max-height:88vh;overflow:auto;padding:26px;border-radius:26px 26px 26px 8px;background:#FFF6E4;color:#2a2118;animation:qpop .4s cubic-bezier(.3,1.5,.5,1)}
+.tmx{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:#F2B6C6;color:#2a2118;font:700 1.1rem/1 var(--body);cursor:pointer}
+.tmc h3{font:400 1.7rem/1.2 var(--en);margin:8px 0}.tmc p{line-height:1.6;font-size:.95rem}.tmc small{opacity:.7}
+.tmc .ra{margin-top:16px;justify-content:flex-start}
+.tmc a{color:#2F5BFF;font-weight:700}
+.tmc input{width:100%;height:46px;border-radius:14px;border:2px solid rgba(138,74,51,.4);padding:0 14px;font:400 1.2rem var(--en);background:#fff;color:#2a2118}
+.bloom{display:block;width:150px;margin:6px auto}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;padding:8px;background:#fff;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.strip svg{width:100%;aspect-ratio:1;display:block;background:#eee}
+.flash{animation:fl2 .5s}@keyframes fl2{from{filter:brightness(4)}}
+.breath{width:90px;height:90px;border-radius:50%;margin:12px auto;background:var(--pink);animation:br 8s ease-in-out infinite}@keyframes br{50%{transform:scale(1.6);background:var(--butter)}}
+.stk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.sk{text-align:center}.sk i{margin:0 auto 4px;width:56px;height:56px}.sk b{font:400 .9rem/1.1 var(--en)}
+/* WANDER: a tiny weekly zine */
+.zwk{padding:14px clamp(20px,6vw,90px) 0;font:400 1.5rem var(--en);color:var(--ink)}
+.zine{display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"songs quote" "songs colour" "now now";gap:18px;padding:16px clamp(20px,6vw,90px) 30px}
+.zc{position:relative;border-radius:26px 26px 26px 8px;padding:26px;color:#2a2118;box-shadow:0 8px 18px rgba(120,60,0,.14)}
+.zk{font:700 .64rem var(--body);letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.zs{grid-area:songs;background:var(--butter);overflow:hidden}
+.zs::after{content:"";position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,var(--pink) 0 13%,#2a2118 14% 16%,#4a3a30 17% 38%,#2a2118 39% 41%,#4a3a30 42% 62%,#2a2118 63% 100%);opacity:.9;animation:vspin 14s linear infinite}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.zs>*{position:relative;z-index:1}
+.trk{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:2px dotted rgba(138,74,51,.35)}
+.trk:last-child{border:0}
+.trk i{font:400 1.9rem/1 var(--en);font-style:normal;opacity:.5;min-width:1.2ch}
+.tc{flex:1}.tc b{display:block;font:400 1.55rem/1.1 var(--en)}
+.tc span{font:700 .7rem var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.tc p{margin-top:4px;font-size:.92rem;line-height:1.55;max-width:26em}
+.trk a{font:700 .66rem var(--body);letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.65);color:#2a2118;text-decoration:none;white-space:nowrap}
+.trk a:hover{background:#fff}
+.zq{grid-area:quote;background:var(--pink)}
+.zq blockquote{font:400 clamp(1.5rem,2.4vw,2rem)/1.22 var(--en);margin:6px 0 10px;position:relative}
+.zq blockquote::before{content:"“";position:absolute;left:-4px;top:-26px;font-size:5rem;opacity:.3}
+.zq cite{font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;font-style:normal;opacity:.8}
+.zq p{margin-top:12px;font-size:.9rem;line-height:1.6}
+.zcol{grid-area:colour;display:flex;gap:18px;align-items:center;width:100%;border:0;text-align:left;font:inherit;cursor:pointer;background:#FFF6E4;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.zcol:hover{transform:rotate(-1deg) translateY(-4px)}
+.sw{flex:none;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.35),transparent 42%),var(--c)}
+.zcol b{display:block;font:400 1.6rem/1.1 var(--en)}.zcol small{display:block;font:700 .7rem var(--body);letter-spacing:.14em;margin:3px 0 6px;opacity:.7}.zcol p{font-size:.88rem;line-height:1.5}
+.znow{grid-area:now;background:var(--cobalt);color:#F9F0DE}
+.nw{display:grid;grid-template-columns:10em 1fr;gap:4px 18px;align-items:baseline;padding:11px 0;border-bottom:1px dashed rgba(249,240,222,.35)}
+.nw:last-child{border:0}
+.nw span{font:700 .68rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--butter)}
+.nw b{font:400 1.35rem/1.2 var(--en)}
+@media(max-width:760px){.zine{grid-template-columns:1fr;grid-template-areas:"songs" "quote" "colour" "now"}.nw{grid-template-columns:1fr}}
+/* LOOK: make-a-card builder */
+.lk{padding:18px clamp(20px,6vw,90px) 10px;max-width:1000px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:560px}
+.sl{position:relative;aspect-ratio:4/5;border-radius:10px;background-color:var(--paper);background-image:var(--u);background-size:cover;background-position:center;border:2px dashed rgba(127,127,127,.45);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.sl:nth-child(odd){transform:rotate(-1.2deg)}.sl:nth-child(even){transform:rotate(1.2deg)}.sl:hover{transform:rotate(0) scale(1.03)}
+.sl.on{border:0;box-shadow:0 8px 18px rgba(120,60,0,.2)}
+.sp{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;border-radius:inherit}
+.sp b{font:400 2.2rem var(--en);opacity:.55}.sp small{position:absolute;left:8px;bottom:6px;font:700 .62rem var(--body);letter-spacing:.14em;opacity:.7}
+.sl.on .sp small{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);opacity:1}
+.sx{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;border:0;background:var(--cream);color:#2a2118;font:700 1rem/1 var(--body);cursor:pointer}
+.lkbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.lkbar span{font:400 1.4rem var(--en);margin-right:4px}
+.lkbar button{height:46px;padding:0 24px;border-radius:99px;border:0;background:var(--tomato);color:#2a2118;font:400 1.15rem var(--en);cursor:pointer;transition:transform .15s}
+.lkbar button:disabled{opacity:.4;cursor:not-allowed}.lkbar button:not(:disabled):hover{transform:translateY(-3px) rotate(-1.5deg)}
+.lkbar .alt{background:var(--pink)}
+.lkout{margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.lkout img{width:min(100%,460px);border-radius:6px;box-shadow:0 18px 40px rgba(120,60,0,.28);transform:rotate(-1deg);animation:qpop .5s cubic-bezier(.3,1.5,.5,1)}
+@media(max-width:600px){.lb{flex-wrap:wrap;align-content:center}.lb figure{width:92vw}.phead{flex-direction:column-reverse;align-items:flex-start}}
+
+@media(max-width:899px){
+.lockup{top:calc(54px + env(safe-area-inset-top,0px));--fs:clamp(2.5rem,12.5vw,3.4rem)}
+.say{left:50%;top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(88vw,360px);transform:translateX(-50%) rotate(-1.5deg);background:var(--pink);color:#8A4A33;border-radius:22px;padding:9px 18px 11px;text-align:center;box-shadow:0 8px 18px rgba(170,80,50,.18);animation:bubble 3s ease-in-out infinite}
+.say::before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;background:var(--pink);transform:rotate(45deg);border-radius:3px}
+.say h2 span{background:linear-gradient(transparent 60%,rgba(247,217,91,.95) 60% 92%,transparent 92%)}
+@keyframes bubble{50%{transform:translateX(-50%) rotate(-.5deg) translateY(-3px)}}
+.say h2{font-size:1.1rem}.say p{margin-top:2px;font-size:.85rem;opacity:.8}
+.psst.d,.psst.m{display:none}.fl.hm{display:none}.tools button{height:34px;padding:0 10px}.page::before{opacity:.5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z" fill="currentColor"/></symbol>
+<symbol id="flower" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="22" r="19"/><circle cx="76" cy="41" r="19"/><circle cx="66" cy="72" r="19"/><circle cx="34" cy="72" r="19"/><circle cx="24" cy="41" r="19"/></g><circle cx="50" cy="50" r="14" fill="#F7D95B"/></symbol>
+<symbol id="cherry" viewBox="0 0 80 80"><path d="M40 8Q30 30 22 52M40 8Q52 24 58 48" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="58" r="14" fill="#E35B4F"/><circle cx="58" cy="54" r="14" fill="#E35B4F"/><path d="M40 8q16-8 26 2-14 6-26-2" fill="#2E7D4F"/></symbol>
+<symbol id="smile" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#F2B6C6"/><circle cx="29" cy="34" r="4" fill="#2a2118"/><circle cx="51" cy="34" r="4" fill="#2a2118"/><path d="M24 48q16 18 32 0" fill="none" stroke="#2a2118" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="planet" viewBox="0 0 100 100"><circle cx="50" cy="50" r="26" fill="#2F5BFF"/><ellipse cx="50" cy="52" rx="46" ry="12" fill="none" transform="rotate(-18 50 52)" stroke="#E35B4F" stroke-width="6"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 1C12.8 8 16 11.2 23 12 16 12.8 12.8 16 12 23 11.2 16 8 12.8 1 12 8 11.2 11.2 8 12 1Z" fill="currentColor"/></symbol>
+</svg>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="tools"><button id="snd" aria-pressed="false"></button><button id="lang"></button><button id="info" aria-expanded="false" aria-controls="infocard">i</button></div>
+</header>
+<div class="infocard" id="infocard" role="dialog" hidden></div>
+<h1 class="lockup" aria-label="小小游乐部 The Little Play Club"><span class="lk">
+  <svg class="sp" style="left:-6%;top:8%" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+  <svg class="sp" style="right:-4%;top:-2%;animation-delay:-.8s" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+    <span class="zh" data-split>小小游乐部</span><span class="en" data-split>The Little Play Club</span></span></h1>
+
+<main class="stage" id="stage">
+  <div class="rig" id="rig">
+    <div class="dome"></div>
+    <div class="globe" id="globe"></div>
+    <div class="neck"></div>
+    <div class="body">
+      <button class="knob" id="knob" aria-label="Turn the knob for a surprise"></button>
+      <div class="knoblbl" data-i="knob"></div>
+      <button class="plate" id="plate" aria-label="小小游乐部 The Little Play Club"><span class="lcd" id="lcd" role="status" aria-live="polite"></span><span class="chute" id="chute"></span></button>
+    </div>
+  </div>
+  <!-- Floating objects: data-e = easter egg, --x/--y = position, --s = size, --dp = parallax depth -->
+  <button class="fl" data-e="star" style="--x:9%;--y:30%;--s:62;--dp:30;--t:5s"><svg viewBox="0 0 24 24"><use href="#star" style="color:#F9F0DE"/></svg></button>
+  <button class="fl hm" data-e="flower" style="--x:12%;--y:82%;--s:80;--dp:22;--t:6s"><svg viewBox="0 0 100 100"><use href="#flower" style="color:#F2B6C6"/></svg></button>
+  <button class="fl" data-e="cherry" style="--x:90%;--y:30%;--s:70;--dp:34;--t:4.6s"><svg viewBox="0 0 80 80"><use href="#cherry"/></svg></button>
+  <button class="fl" data-e="smiley" style="--x:89%;--y:50%;--s:72;--dp:26;--t:5.4s"><svg viewBox="0 0 80 80"><use href="#smile"/></svg></button>
+  <button class="fl hm" data-e="planet" style="--x:80%;--y:90%;--s:74;--dp:40;--t:6.4s"><svg viewBox="0 0 100 100"><use href="#planet"/></svg></button>
+  <span class="fl dec hm" style="--x:26%;--y:36%;--s:28;--dp:46;--t:3.4s"><svg viewBox="0 0 24 24"><use href="#spark" style="color:#E35B4F"/></svg></span>
+  <span class="fl dec hm" style="--x:72%;--y:44%;--s:24;--dp:44;--t:3s"><svg viewBox="0 0 24 24"><use href="#spark" style="color:#F9F0DE"/></svg></span>
+</main>
+
+<aside class="say"><div class="psst m" data-i="psst"></div><h2 lang="en">Come in, we’re <span>up to something.</span></h2><p lang="zh-Hans">不如进来玩玩，看看有什么好玩的。</p></aside>
+<div class="psst d"><svg viewBox="0 0 60 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M54 38C36 42 12 34 6 8M6 8l-2 15M6 8l14 7"/></svg><span data-i="psst"></span></div>
+
+<section class="page" id="page" hidden aria-label="Page">
+  <header class="pbar"><button class="home" id="home"></button><nav class="pnav" id="pnav" aria-label="Pages"></nav></header>
+  <main id="pbody"></main>
+</section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"><button class="lbx" id="lbx" aria-label="Close">×</button>
+  <button id="lbp" aria-label="Previous photo">‹</button><figure id="lbf"></figure><button id="lbnx" aria-label="Next photo">›</button></div>
+<div class="qz" id="qz" hidden role="dialog" aria-modal="true" aria-label="Quiz"><header><button class="qx" id="qx"></button><div class="qdots" id="qdots"></div></header><div class="qbody" id="qbody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="wipe" id="wipe" aria-hidden="true"><i style="--i:0;--c:#E35B4F"></i><i style="--i:1;--c:#F2B6C6"></i><i style="--i:2;--c:#2F5BFF"></i><i style="--i:3;--c:#F7D95B"></i><p><span></span><b id="wTxt"></b></p></div>
+
+<script>
+// ===== EASY-TO-EDIT CONTENT (English + 中文) =====
+const L = {
+  en:{play:"Play",look:"Look",wander:"Wander",mystery:"Mystery",psst:"Psst… pick something!",tag:"A little world of this & that",sub:"Insert curiosity, get something unexpected.",
+    knob:"TURN FOR A SURPRISE",sndOn:"♪ Sound on",sndOff:"♪ Sound off",lbl:"EN · 中文",back:"← Back to the machine",wipe:"Dispensing…",
+    info:["Click a ball, or turn the knob for a surprise.","The eye is watching. Some floating things hide secrets.","Sound stays off until you switch it on."],
+    idle:["welcome, curious human.","no refunds on happiness.","psst… pick a ball.","insert curiosity."],pick:"hmm… interesting choice.",sur:"one little surprise coming up!",
+    eggs:{star:"you caught a star ✦",flower:"bloom!",cherry:"cherry on top.",smiley:"smile. it is free.",planet:"greetings from planet cream.",plate:"yes, this is the club.",eye:"i see you."},
+    pg:{play:"Personality quizzes, aesthetic tests, creative prompts and random generators.",look:"A curated photo gallery with editorial layouts and a detail view for every photo.",
+      wander:"Discoveries, local Malaysian hidden gems, music, design inspiration and curious objects.",mystery:"Random surprises, hidden messages, little challenges and easter eggs."},soon3:"This one opens in Stage 3 ✦",next:"Next",sample:"Sample content. Replace it in the PAGES list in the code."},
+  zh:{play:"玩",look:"看",wander:"逛",mystery:"谜",psst:"嘘… 挑一个吧!",tag:"一个什么都有一点的小世界",sub:"投入好奇心,得到意想不到。",
+    knob:"转一下,有惊喜",sndOn:"♪ 声音开",sndOff:"♪ 声音关",lbl:"中文 · EN",back:"← 回到贩卖机",wipe:"出货中…",
+    info:["点一颗球,或转动旋钮抽个惊喜。","那只眼睛一直在看你。有些漂浮的小东西藏着秘密。","声音默认关闭,需要时再打开。"],
+    idle:["欢迎,好奇的人类。","快乐概不退款。","嘘… 挑一颗球。","投入好奇心。"],pick:"嗯… 有意思的选择。",sur:"小惊喜马上来!",
+    eggs:{star:"你抓到一颗星星 ✦",flower:"开花啦!",cherry:"樱桃放在最上面。",smiley:"笑一个,免费的。",planet:"来自奶油星球的问候。",plate:"没错,这里就是游乐部。",eye:"我看见你了。"},
+    pg:{play:"性格测验、审美测试、创意提示和随机生成器。",look:"精选摄影集,杂志式排版,每张照片都有详情页。",
+      wander:"有趣的发现、马来西亚的在地小店、音乐、设计灵感和奇怪的小物。",mystery:"随机惊喜、隐藏讯息、小挑战和彩蛋。"},soon3:"这个会在第三阶段打开 ✦",next:"下一页",sample:"示例内容。请在代码的 PAGES 列表里替换成你自己的。"}
+};
+const COL = {play:"#E35B4F",look:"#2F5BFF",wander:"#F2B6C6",mystery:"#F7D95B"};
+const GLYPH = {play:"玩",look:"看",wander:"逛",mystery:"?"};
+const ORDER = ["play", "look", "wander", "mystery"], S = x => x.split("|");
+// ===== PAGE CONTENT: edit freely. Text is "English|中文". Items: [colour, tag, title, description, place] =====
+const PAGES = {
+  play:{intro:"Two little tests and one tiny game. For fun, not for science.|两个小测验和一个小游戏。好玩而已,不是科学。",items:[
+    ["#E35B4F","quiz|测验","Which soda are you?|你是哪一款汽水?","Five questions, one fizzy result. About a minute.|五个问题,一个冒泡的结果。大约一分钟。","","soda"],
+    ["#F7D95B","test|小测试","What kind of small joy are you?|你是哪一种小确幸?","Four kinds of everyday happiness. Which one is yours?|四种日常的快乐,哪一种是你的?","","joy"],
+    ["#F2B6C6","game|小游戏","Catch the gumballs|接住扭蛋球","Twenty seconds. Watch out for the eye.|二十秒。小心那只眼睛。","","game"]]},
+  look:{intro:"Pick six photos you liked this week. We will turn them into a little card.|选六张这周你喜欢的照片,我们帮你做成一张小卡片。",photos:[
+    ["#F7D95B","4/5","Afternoon window|午后的窗","12 Mar 2026"],["#2F5BFF","1/1","Arcade shade|骑楼的阴影","02 Apr 2026"],["#F2B6C6","3/4","Pink wall|粉红色的墙","19 Apr 2026"],
+    ["#E35B4F","4/3","The red chair|红色塑料椅","27 Apr 2026"],["#8FC3F5","1/1","Sky, mostly|几乎都是天空","08 May 2026"],["#2E8B57","4/5","Green things|绿色的东西","21 May 2026"],["#F2631E","5/4","Orange hour|橘色的时刻","03 Jun 2026"]]},
+  wander:{intro:"Songs, words and colours I kept coming back to this week.|这一周里,我一直回头去看的歌、句子和颜色。",items:[
+    ["#F2B6C6","place|地方","A kopitiam with a charcoal stove|一间还用炭炉的咖啡店","Replace with a real hidden gem.|换成你发现的真实小店。","Malaysia · sample"],
+    ["#F7D95B","music|音乐","Songs on repeat this week|本周循环的歌","Three songs and why they stuck.|三首歌,和它们为什么留下来。","Playlist · sample"],
+    ["#2F5BFF","design|设计","Lettering on old shop signs|老招牌上的字体","Fonts that were painted by hand.|手绘的字,每一个都不一样。","Inspiration · sample"],
+    ["#F7D95B","object|小物","A very good paper bag|一个很好看的纸袋","Some objects are small and perfect.|有些东西小小的,刚刚好。","Objects · sample"],
+    ["#E35B4F","place|地方","A bookshop with a cat|一间有猫的书店","A place name and one line is enough.|地点加一句话就够了。","Malaysia · sample"],
+    ["#F2B6C6","words|文字","A quote I kept thinking about|本周读到的一句话","One line, one source, one week.|一句话,一个出处,一个星期。","Words · sample"]]},
+  mystery:{intro:"Sealed things. Open one if you dare.|封好的小东西。敢的话,拆一个吧。",items:[
+    ["#F7D95B","surprise|惊喜","A random surprise|随机惊喜","Press, and something unexpected appears.|按一下,出现意想不到的东西。"],
+    ["#F2B6C6","message|讯息","A hidden message|隐藏讯息","Written for whoever finds it.|写给找到它的人。"],
+    ["#2F5BFF","challenge|挑战","A little challenge|小挑战","Two minutes. No rules.|两分钟,没有规则。"],
+    ["#E35B4F","secret|彩蛋","Easter eggs|彩蛋","Some are in the machine. Some are here.|有的藏在贩卖机里,有的藏在这里。"]]}
+};
+
+// Balls in the globe: [key, colour, diameter, centre x, centre y, glyph]. Edit freely.
+const NAV = [["play","#E35B4F",100,118,322,"玩"],["look","#2F5BFF",96,300,298,"看"],["wander","#F2B6C6",92,226,368,"逛"],["mystery","eye",98,234,262,""]];
+const DECOR = [[96,172,80,"#9B7BEA"],[150,222,74,"#F2E3D0"],[88,272,80,"#1F4E9C"],[176,284,70,"#F0338F"],[300,212,84,"#4AA3E8"],[336,168,80,"#2E8B57"],[336,262,76,"#F0338F"],[362,322,68,"#F2E3D0"],[168,370,66,"#F4C623"],[292,350,80,"#2E8B57"],[70,312,66,"#F4C623"],[252,328,58,"#F2631E"],[200,150,60,"#F2631E"]];
+
+// ===== helpers =====
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let lang = "en", sound = false, busy = false, open = null, ac, typer;
+const t = k => L[lang][k], pick = a => a[Math.floor(Math.random() * a.length)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function beep(f = 520, d = .07, type = "sine", v = .05) {
+  if (!sound) return; ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.0001, n + d);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(n + d);
+}
+function say(text) { clearInterval(typer); const l = $("#lcd"); let i = 0; l.textContent = ""; typer = setInterval(() => { l.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typer); }, 30); }
+function burst(x, y, n = 12) {
+  const cols = ["#F7D95B", "#E35B4F", "#2F5BFF", "#F2B6C6", "#2E8B57"];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement("i"); d.className = "dot"; d.style.cssText = `left:${x}px;top:${y}px;background:${cols[i % 5]}`; document.body.appendChild(d);
+    const a = Math.random() * 6.28, r = 40 + Math.random() * 70;
+    d.animate([{transform: "translate(-50%,-50%) scale(1)", opacity: 1}, {transform: `translate(calc(-50% + ${Math.cos(a) * r}px),calc(-50% + ${Math.sin(a) * r + 24}px)) scale(.2)`, opacity: 0}],
+      {duration: 700 + Math.random() * 300, easing: "cubic-bezier(.2,.8,.4,1)"}).onfinish = () => d.remove();
+  }
+}
+
+// ===== build the balls =====
+const globe = $("#globe");
+function ball(cx, cy, d, c, cls, extra = "") {
+  const e = document.createElement(cls.includes("d") ? "i" : "button"); e.className = "b " + cls;
+  e.style.cssText = `--d:${d};--c:${c};left:${cx - d / 2 - 7}px;top:${cy - d / 2 - 7}px;--t:${(3 + Math.random() * 2).toFixed(1)}s`; e.innerHTML = extra; globe.appendChild(e); return e;
+}
+DECOR.forEach(([x, y, d, c]) => ball(x, y, d, c, "d"));
+NAV.forEach(([k, c, d, x, y, g]) => {
+  const e = ball(x, y, d, c === "eye" ? "#fff" : c, c === "eye" ? "eye" : "", c === "eye" ? `<i class="iris"><i></i></i><span class="tip" data-i="${k}"></span>` : `<b>${g}</b><span class="tip" data-i="${k}"></span>`);
+  e.dataset.k = k;
+});
+
+// ===== language + labels =====
+function render() {
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+  $$("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
+  $("#lang").textContent = t("lbl"); $("#snd").textContent = t(sound ? "sndOn" : "sndOff");
+  $("#info").setAttribute("aria-label", "Info"); $("#lang").setAttribute("aria-label", "Switch language / 切换语言");
+  $("#infocard").innerHTML = t("info").map(s => `<p>${s}</p>`).join("");
+  $$(".b[data-k]").forEach(b => b.setAttribute("aria-label", t(b.dataset.k)));
+  $("#home").textContent = t("back"); $("#wTxt").textContent = t("wipe"); if (open) fillPage(open);
+}
+function fillPage(k) {
+  const P = PAGES[k], z = lang === "zh" ? 1 : 0, c = COL[k], dark = c === "#2F5BFF", nx = ORDER[(ORDER.indexOf(k) + 1) % 4], pg = $("#page");
+  pg.style.setProperty("--c", c); pg.style.setProperty("--cc", dark ? "#F9F0DE" : "#2a2118");
+  $("#pnav").innerHTML = ORDER.map(n => `<button data-go="${n}"${n === k ? ' aria-current="page"' : ""}>${GLYPH[n]} ${t(n)}</button>`).join("");
+  const bi = x => { const a = S(x); return [a[z], a[1 - z]]; };
+  const card = it => { const ti = bi(it[2]);
+    return `<button class="cd${k === "mystery" ? " sealed" : ""}" data-card${it[5] ? ` data-q="${it[5]}"` : ""} style="--c:${it[0]};--t:${it[0] === "#2F5BFF" ? "#F9F0DE" : "#2a2118"}"><span class="tg">${bi(it[1])[0]}</span><h3>${ti[0]}</h3><span class="z">${ti[1]}</span><p>${bi(it[3])[0]}</p>${it[4] ? `<span class="wh">${it[4]}</span>` : ""}</button>`; };
+  const photo = (p, i) => `<button class="ph" data-ph="${i}"><i style="--c:${p[0]};--a:${p[1]}"></i><b>${bi(p[2])[0]}</b><span>${p[3]}</span></button>`;
+  $("#pbody").innerHTML = `<div class="phead"><div><h2>${L.en[k]}<small>${L.zh[k]}</small></h2><p class="pintro">${bi(P.intro)[0]}</p></div>${k === "mystery" ? '<div class="pball eye" aria-hidden="true"><i class="iris"><i></i></i></div>' : `<div class="pball" aria-hidden="true">${GLYPH[k]}</div>`}</div>`
+    + (k === "look" ? lkHtml() : k === "wander" ? townHtml() : `<div class="grid">${P.items.map(card).join("")}</div>`)
+    + `${k === "look" || k === "wander" ? "" : `<p class="snote">${t("sample")}</p>`}<div class="pfoot"><button data-go="${nx}">${t("next")}: ${t(nx)} →</button><button data-go="">↑ ${t("back").replace("← ", "")}</button></div>`;
+  if (k === "look") lkWire();
+  if (k === "wander") townWire();
+}
+
+// ===== transition =====
+function go(cb) { const w = $("#wipe"); w.classList.add("go"); setTimeout(cb, 850); setTimeout(() => w.classList.remove("go"), reduce ? 900 : 1700); }
+function openPage(k) { open = k; fillPage(k); const pg = $("#page"); pg.hidden = false; pg.scrollTop = 0; $("#home").focus(); try { history.replaceState(null, "", "#" + k); } catch (e) {} }
+function closePage() { go(() => { open = null; $("#page").hidden = true; busy = false; say(pick(t("idle"))); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }); }
+$("#home").onclick = closePage;
+let tt, li = 0;
+function toast(m) { const e = $("#toast"); e.textContent = m; e.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("show"), 1800); }
+function showLb(i) { const P = PAGES.look.photos; li = (i + P.length) % P.length; const p = P[li];
+  $("#lbf").innerHTML = `<div class="lbimg" style="--c:${p[0]};--a:${p[1]}"></div><figcaption><b>${S(p[2])[lang === "zh" ? 1 : 0]}</b><span>${p[3]}</span></figcaption>`; $("#lb").hidden = false; $("#lbx").focus(); }
+$("#lbx").onclick = () => $("#lb").hidden = true; $("#lbp").onclick = () => showLb(li - 1); $("#lbnx").onclick = () => showLb(li + 1);
+$("#lb").addEventListener("click", e => { if (e.target.id === "lb") $("#lb").hidden = true; });
+$("#page").addEventListener("click", e => {                       // navigation between pages, cards and photos
+  const g = e.target.closest("[data-go]");
+  if (g) { const k = g.dataset.go; if (!k) closePage(); else if (k !== open) go(() => openPage(k)); return; }
+  const cd = e.target.closest("[data-card]"); if (cd) { if (cd.dataset.q) openQuiz(cd.dataset.q); else { toast(t("soon3")); beep(500, .1); } return; }
+  const hx = e.target.closest("[data-hex]"); if (hx) { try { navigator.clipboard.writeText(hx.dataset.hex); } catch (x) {} toast(U("Copied|已复制") + " " + hx.dataset.hex + " ✓"); beep(800, .08); return; }
+  const ph = e.target.closest("[data-ph]"); if (ph) showLb(+ph.dataset.ph);
+});
+addEventListener("keydown", e => {
+  if (document.querySelector(".tm:not([hidden])")) { if (e.key === "Escape") closeTM(); return; }
+  if (!$("#qz").hidden) { if (e.key === "Escape") $("#qz").hidden = true; return; }
+  if (!$("#lb").hidden) { if (e.key === "Escape") $("#lb").hidden = true; else if (e.key === "ArrowLeft") showLb(li - 1); else if (e.key === "ArrowRight") showLb(li + 1); return; }
+  if (e.key === "Escape") { if (open) closePage(); else $("#infocard").hidden = true; }
+});
+
+// ===== dispense: the ball drops down the chute, then the page opens =====
+function dispense(k, surprise) {
+  if (busy) return; busy = true; beep(660, .08);
+  const el = $(`.b[data-k="${k}"]`), r = el.getBoundingClientRect(), tr = $("#chute").getBoundingClientRect();
+  say(surprise ? t("sur") : t("pick"));
+  const c = el.cloneNode(true); c.classList.add("fly"); c.style.left = r.left + "px"; c.style.top = r.top + "px"; c.style.width = c.style.height = r.width + "px";
+  document.body.appendChild(c); el.style.visibility = "hidden";
+  const s = r.width / +el.style.getPropertyValue("--d"), dy = tr.top + tr.height * .5 - (r.top + r.height / 2), dx = tr.left + tr.width / 2 - (r.left + r.width / 2);
+  const T = (x, y, sc) => `translate(${x}px,${y}px) scale(${sc})`;
+  const a = c.animate([{transform: "none", easing: "cubic-bezier(.4,0,.5,1)"}, {transform: T(dx, dy * .35, 1), offset: .3, easing: "cubic-bezier(.55,0,.9,.6)"},
+    {transform: T(dx, dy, .55), offset: .62, easing: "ease-out"}, {transform: T(dx, dy - 26, .55), offset: .78, easing: "ease-in"}, {transform: T(dx, dy, .55)}],
+    {duration: reduce ? 200 : 1200, fill: "forwards"});
+  setTimeout(() => beep(120, .2, "triangle", .1), reduce ? 150 : 700);
+  a.onfinish = () => { const b = c.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, 16); beep(880, .12); c.remove();
+    setTimeout(() => go(() => { openPage(k); el.style.visibility = ""; }), 450); };
+}
+$$(".b[data-k]").forEach(b => { b.onclick = () => dispense(b.dataset.k); b.onmouseenter = () => { beep(700, .04); if (!busy) say(t(b.dataset.k)); }; });
+
+// ===== knob = random surprise =====
+$("#knob").onclick = () => { if (busy) return; const k = $("#knob"); k.classList.add("turn"); beep(300, .2, "triangle", .08);
+  setTimeout(() => { k.classList.remove("turn"); dispense(pick(Object.keys(COL)), true); }, 520); };
+
+// ===== easter eggs =====
+$$(".fl[data-e]").forEach(b => b.onclick = () => { const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 10); beep(900, .1, "sine");
+  if (!busy) say(t("eggs")[b.dataset.e]); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); });
+$("#plate").onclick = () => { if (!busy) say(t("eggs").plate); beep(500, .1); };
+$(".eye").addEventListener("dblclick", () => { if (!busy) say(t("eggs").eye); });
+
+// ===== toolbar =====
+$("#lang").onclick = () => { lang = lang === "en" ? "zh" : "en"; render(); if (!busy && !open) say(pick(t("idle"))); };
+$("#snd").onclick = () => { sound = !sound; $("#snd").setAttribute("aria-pressed", sound); render(); beep(780, .1); };
+$("#info").onclick = () => { const c = $("#infocard"); c.hidden = !c.hidden; $("#info").setAttribute("aria-expanded", !c.hidden); };
+
+// ===== sizing + the watching eye =====
+// hand-lettered irregularity: every letter gets its own little tilt and bounce
+$$("[data-split]").forEach((el, n) => { const txt = el.textContent; el.textContent = "";
+  [...txt].forEach((ch, i) => { const q = Math.sin((i + 1) * (n + 2.7) * 12.9898) * 43758.5453, f = q - Math.floor(q), g = (f * 7) % 1;
+    const sp = document.createElement("span"); sp.textContent = ch === " " ? "\u00a0" : ch; sp.setAttribute("aria-hidden", "true");
+    sp.style.cssText = `--r:${((f - .5) * (n ? 5 : 6)).toFixed(1)}deg;--y:${((g - .5) * (n ? 3 : 5)).toFixed(1)}px`; el.appendChild(sp); }); });
+function fit() {
+  const small = innerWidth < 900, lk = $(".lk").getBoundingClientRect(), top = Math.ceil(lk.bottom) + (small ? 8 : 12), reserve = small ? $(".say").offsetHeight + 36 : 24;
+  $("#rig").style.setProperty("--top", top + "px");
+  $("#rig").style.setProperty("--k", Math.max(.3, Math.min((innerHeight - top - reserve) / 870, innerWidth * .94 / 480)).toFixed(3));
+  $("#stage").style.setProperty("--f", Math.max(.6, Math.min(1, innerWidth / 1100)));
+}
+fit(); addEventListener("resize", fit); document.fonts && document.fonts.ready.then(fit);
+let tx = 0, ty = 0, cx = 0, cy = 0, last = -9999, mx = 0, my = 0;
+addEventListener("pointermove", e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; mx = e.clientX; my = e.clientY; last = performance.now(); });
+(function loop(n) {
+  if (n - last > 3000) { tx = Math.sin(n / 2800) * .3; ty = Math.cos(n / 3600) * .2; mx = innerWidth * (.5 + tx * 1.6); my = innerHeight * (.5 + ty * 1.6); }
+  cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+  $("#stage").style.setProperty("--px", (cx * 2).toFixed(3)); $("#stage").style.setProperty("--py", (cy * 2).toFixed(3));
+  const ir = $(".iris"), eb = $(".eye").getBoundingClientRect(), dx = mx - (eb.left + eb.width / 2), dy = my - (eb.top + eb.height / 2), a = Math.atan2(dy, dx), m = Math.min(Math.hypot(dx, dy) / 6, 14) / (eb.width / 98);
+  ir.style.translate = `${(Math.cos(a) * m).toFixed(1)}px ${(Math.sin(a) * m).toFixed(1)}px`;   // the eye follows you
+  if (!reduce) requestAnimationFrame(loop);
+})(0);
+
+// ===== WANDER: this week's finds. Edit freely. Text is "English|中文". Replace the sample with what you actually found. =====
+const WANDER = {
+  week:"Found this week · 30 Nov 2026|这周的发现 · 2026年11月30日",
+  songs:[["Dreams","Fleetwood Mac","Sounds like the last hour of a Sunday.|听起来像星期天的最后一个小时。"],
+         ["Maria También","Khruangbin","Best on the bus home with the window cracked open.|最适合坐公车回家、车窗开一条缝的时候听。"],
+         ["Lovesick","Hope Tala","The one I replay when I want to feel a little dramatic.|想让自己有点戏剧感的时候就会重播它。"]],
+  quote:{t:"To love oneself is the beginning of a lifelong romance.|爱自己,是一生浪漫的开始。",by:"Oscar Wilde",why:"Sample quote. Replace it with a line you read this week and could not stop thinking about.|示例句子。换成你这周读到、一直忘不掉的一句话。"},
+  colour:{name:"Tomato soup red|番茄汤红",hex:"#E35B4F",seen:"Seen on the awning of the shop opposite the bus stop.|在公车站对面那家店的遮阳篷上看到的。"},
+  now:[["reading|在读","the back of a cereal box, twice|麦片盒背面,读了两遍"],["watching|在看","the same three videos on repeat|同样三支影片,反复看"],
+       ["eating|在吃","kaya toast with too much butter|奶油放太多的咖椰吐司"],["wearing|在穿","one very old tote bag|一个很旧很旧的帆布袋"],
+       ["thinking about|在想","building a gumball machine out of cardboard|用纸板做一台扭蛋机"]]
+};
+function wHtml() {
+  const z = lang === "zh" ? 1 : 0, g = x => S(x)[z], W = WANDER, c = W.colour;
+  return `<p class="zwk">${g(W.week)}</p><section class="zine">
+  <div class="zc zs"><p class="zk">${U("songs on repeat|循环中的歌")}</p>${W.songs.map((a, i) => `<div class="trk"><i>${i + 1}</i><div class="tc"><b>${a[0]}</b><span>${a[1]}</span><p>${g(a[2])}</p></div><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(a[0] + " " + a[1])}" target="_blank" rel="noopener">${U("listen ↗|去听 ↗")}</a></div>`).join("")}</div>
+  <div class="zc zq"><p class="zk">${U("a line I keep thinking about|一直想起的一句话")}</p><blockquote>${g(W.quote.t)}</blockquote><cite>${W.quote.by}</cite><p>${g(W.quote.why)}</p></div>
+  <button class="zc zcol" data-hex="${c.hex}" style="--c:${c.hex}"><span class="sw"></span><span><p class="zk" style="margin:0">${U("colour of the week|本周的颜色")}</p><b>${g(c.name)}</b><small>${c.hex} · ${U("tap to copy|点一下复制")}</small><p>${g(c.seen)}</p></span></button>
+  <div class="zc znow"><p class="zk" style="color:#F9F0DE">${U("currently|最近")}</p>${W.now.map(r => `<div class="nw"><span>${g(r[0])}</span><b>${g(r[1])}</b></div>`).join("")}</div></section>`;
+}
+
+// ===== THE LITTLE TOWN: an isometric mini city. Add buildings, finds and quests by adding to the lists below. =====
+const TW = 64, TH = 32, OX = 320, OY = 74, NG = 10;
+const iso = (c, r) => [(c - r) * TW / 2 + OX, (c + r) * TH / 2 + OY];
+const shade = (h, f) => "#" + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(h.substr(i, 2), 16) * f))).toString(16).padStart(2, "0")).join("");
+// Buildings: c,r = back corner tile, w,d = size in tiles, h = height. The door is always on the street in front.
+const BLD = [
+  {id:"cafe",n:"Café|咖啡店",c:0,r:1,w:2,d:2,h:46,col:"#E35B4F",awn:["#F9F0DE","#E35B4F"],sign:"CAFÉ",roof:"steam"},
+  {id:"flower",n:"Flower shop|花店",c:3,r:1,w:2,d:2,h:40,col:"#F2B6C6",awn:["#F9F0DE","#E35B4F"],sign:"FLOWERS",roof:"pots"},
+  {id:"books",n:"Bookstore|书店",c:6,r:1,w:2,d:2,h:52,col:"#2F5BFF",awn:["#F7D95B","#F9F0DE"],sign:"BOOKS",roof:"books"},
+  {id:"records",n:"Record store|唱片行",c:8,r:1,w:2,d:2,h:44,col:"#F7D95B",awn:["#E35B4F","#F9F0DE"],sign:"RECORDS",roof:"vinyl"},
+  {id:"vintage",n:"Vintage shop|古着店",c:6,r:5,w:2,d:2,h:42,col:"#E8D2B0",awn:["#2F5BFF","#F9F0DE"],sign:"VINTAGE",roof:"star"},
+  {id:"curio",n:"Curiosity shop|奇物店",c:8,r:5,w:2,d:2,h:48,col:"#9B7BEA",awn:["#F7D95B","#F9F0DE"],sign:"CURIOS",roof:"eye"},
+  {id:"booth",n:"Photo booth|拍贴机",c:3,r:6,w:1,d:1,h:40,col:"#E35B4F",awn:["#F2B6C6","#F9F0DE"],sign:"PHOTO",roof:"flash"}
+];
+const TREES = [[2,4],[0,6],[2,9],[0,8],[9,9],[6,4]], POND = [[6,8],[7,8],[6,9],[7,9]], BENCH = [0,5], BENCH_DOOR = [1,5];
+const BLK = new Set([...TREES, ...POND, BENCH].map(p => p.join(",")));
+BLD.forEach(b => { for (let c = b.c; c < b.c + b.w; c++) for (let r = b.r; r < b.r + b.d; r++) BLK.add(c + "," + r); });
+const doorOf = b => [b.c + b.w - 1, b.r + b.d];
+// Hidden finds: [id, column, row, kind]
+const FINDS = [["f1",1,4,"flower"],["f2",2,6,"flower"],["f3",0,4,"flower"],["cat",8,8,"cat"],["card",9,4,"card"],["key",1,8,"obj"],["glove",4,9,"obj"],["scope",8,9,"obj"],["note",0,9,"note"]];
+// Quests: p(state) = progress, max = goal, st = [glyph, colour] of the sticker earned
+const QUESTS = [
+  {id:"flowers",n:"Wild flowers|野花",d:"Find the 3 flowers hiding in the park.|找到藏在公园里的 3 朵野花。",p:s=>["f1","f2","f3"].filter(k=>s.found[k]).length,max:3,st:["花","#F2B6C6"]},
+  {id:"cat",n:"Where is the cat?|猫咪在哪里?",d:"Someone saw a cat near the pond.|有人说池塘边有只猫。",p:s=>s.found.cat?1:0,max:1,st:["猫","#F7D95B"]},
+  {id:"card",n:"A mysterious postcard|神秘的明信片",d:"A postcard lies somewhere on the east side.|东边的某处躺着一张明信片。",p:s=>s.found.card?1:0,max:1,st:["信","#2F5BFF"]},
+  {id:"objs",n:"Little collector|小小收藏家",d:"Find a key, a glove and a telescope.|找到钥匙、手套和望远镜。",p:s=>["key","glove","scope"].filter(k=>s.found[k]).length,max:3,st:["藏","#E35B4F"]},
+  {id:"tour",n:"Town tour|小镇一日游",d:"Visit 4 different places.|去 4 个不同的地方看看。",p:s=>Object.keys(s.visited).length,max:4,st:["逛","#9B7BEA"]},
+  {id:"secret",n:"A secret message|秘密讯息",d:"Something is pinned to a fence in the far corner.|最远的角落,有东西钉在围栏上。",p:s=>s.found.note?1:0,max:1,st:["密","#2E8B57"]},
+  {id:"cheese",n:"Say cheese|笑一个",d:"Take a photo strip in the booth.|在拍贴机里拍一组照片。",p:s=>s.photo?1:0,max:1,st:["照","#F0338F"]},
+  {id:"curious",n:"Curious soul|好奇的灵魂",d:"Accept 3 challenges in the curiosity shop.|在奇物店接受 3 个挑战。",p:s=>s.chal,max:3,st:["奇","#4AA3E8"]}
+];
+// Content for the shops: edit freely. "English|中文"
+const TQ = {
+  cafe:["If today were a drink, what would it be?|如果今天是一杯饮料,会是什么?","What small thing made you smile this week?|这周有什么小事让你笑了?","Which song would you play in this café right now?|你现在会在这间咖啡店放哪首歌?","What would you order for someone you miss?|你会为想念的人点什么?","What is your most unusual comfort food?|你最奇怪的安慰食物是什么?","If we sat here for an hour, what would we talk about?|如果在这里坐一小时,我们会聊什么?"],
+  books:["Some days are chapters. Some are just a page, and that is allowed.|有些日子是一章,有些只是一页,这样也可以。","You do not have to finish a book to keep a sentence from it.|不用读完一本书,也可以留下其中的一句话。","The best bookmark is whatever was nearby.|最好的书签,就是当时手边的东西。","Reading slowly is still reading.|慢慢读,也是在读。","A book you never finished still remembers you.|没读完的书,也还记得你。"],
+  vintage:["A brass umbrella that remembers every rain.|一把记得每一场雨的黄铜雨伞。","A jacket with someone else’s lucky ticket in the pocket.|口袋里还留着别人幸运车票的外套。","A teacup with a chip shaped like a tiny moon.|缺了一小块、形状像月亮的茶杯。","A pair of glasses that make everything slightly warmer.|戴上就让一切变暖一点的眼镜。","A clock that is always ten minutes into the weekend.|永远停在周末开始后十分钟的钟。","A scarf that smells like a different city.|闻起来像另一座城市的围巾。"],
+  curio:["Draw your left hand without looking at the paper.|不看纸,画你的左手。","Write a postcard to a stranger you will never send.|写一张永远不会寄出的明信片给陌生人。","Find three things the same colour as your bag.|找三样和你的包同色的东西。","Give the nearest cloud a name.|给最近的一朵云取个名字。","Take a photo of something almost invisible.|拍一张几乎看不见的东西。","Say hello to something that is not a person.|对一个不是人的东西说声你好。","Rearrange your desk into a tiny city.|把桌面摆成一座小城。"],
+  park:["Breathe in for four, out for six. Watch the circle.|吸气四拍,呼气六拍。看着那个圆。","Look up. Find the largest cloud.|抬头,找最大的那朵云。","Notice three sounds you were ignoring.|留意三个刚才被你忽略的声音。","Nothing to do for one minute. That is the whole task.|一分钟什么都不用做,这就是全部任务。"],
+  songs:[["Blue in Green","Miles Davis","For the hour when the lights go low.|适合灯光暗下来的那个钟头。"],["Clair de Lune","Claude Debussy","Moonlight on a very quiet street.|月光落在很安静的街上。"],["La Vie en Rose","Édith Piaf","Something old that still feels like a first date.|旧旧的,却像第一次约会。"],["Sofia","Clairo","Light, a little sleepy, a little in love.|轻轻的、有点困、有一点喜欢。"],["童话","光良","Everyone knows the chorus, even if they say they do not.|嘴上说不会唱,但每个人都知道副歌。"],["Chicago","Sufjan Stevens","Windows down, no destination.|车窗放下来,没有目的地。"]],
+  fl:{adj:["Sleepy|困困的","Tiny|小小的","Loud|大声的","Polite|有礼貌的","Midnight|午夜的","Sunday|星期天的","Shy|害羞的","Sparkly|闪闪的"],col:[["Tomato|番茄红","#E35B4F"],["Butter|奶油黄","#F7D95B"],["Cobalt|钴蓝","#2F5BFF"],["Dusty pink|灰粉","#F2B6C6"],["Cream|奶白","#F9F0DE"]],kind:["Daisy|雏菊","Tulip|郁金香","Poppy|罂粟花","Bluebell|风铃草","Cosmos|波斯菊"],note:["Only blooms when someone says hello.|只有有人打招呼时才会开花。","Smells like the first day of a holiday.|闻起来像假期的第一天。","Leans towards whoever is feeling shy.|会朝着感到害羞的人弯下身。","Opens at exactly the wrong time, on purpose.|总在最不对的时间开,故意的。"]}
+};
+
+const T = {pos:[5,4], path:[], mv:null, keys:{}, want:null, door:null, raf:0, last:0, el:{}, cur:null};
+let TS;
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+function tsLoad() { let v = {}; try { v = JSON.parse(localStorage.getItem("lpc-town") || "{}"); } catch (e) {} TS = Object.assign({name:"", found:{}, visited:{}, stickers:{}, photo:false, chal:0}, v); }
+function tsSave() { try { localStorage.setItem("lpc-town", JSON.stringify(TS)); } catch (e) {} }
+const free = (c, r) => c >= 0 && r >= 0 && c < NG && r < NG && !BLK.has(c + "," + r);
+const tmOpenQ = () => document.querySelector(".tm:not([hidden])");
+
+function townHtml() {
+  return `<section class="town" id="town"><div class="tbar"><button data-t="name" id="tnm"></button><button data-t="quests">${U("Quests|任务")} <b id="tqn"></b></button><button data-t="book">${U("Stickers|贴纸册")} <b id="tbn"></b></button></div>
+  <p class="thint">${U("Walk with arrow keys or WASD, or tap the map. Some things are hiding.|用方向键或 WASD 走动,也可以点地图。有些东西藏起来了。")}</p>
+  <div class="tmap"><svg id="tsvg" viewBox="-10 36 660 400" role="group" aria-label="${U("The Little Town map|小小镇地图")}"></svg><button class="tenter" id="tenter" hidden></button></div>
+  <div class="tpad" id="tpad">${[["left","↖"],["up","↗"],["down","↙"],["right","↘"]].map(([k, l]) => `<button data-k="${k}" aria-label="${k}">${l}</button>`).join("")}</div>
+  <div class="tq" id="tq" hidden></div></section>
+  <div class="tm" id="tm" hidden role="dialog" aria-modal="true"><div class="tmc" id="tmc"></div></div>`;
+}
+
+// ----- drawing -----
+const P_ = a => a.map(p => p.map(n => +n.toFixed(1)).join(",")).join(" ");
+function face(b, side, u0, u1, v0, v1) {
+  const {c, r, w, d, h} = b, P = side === "L" ? iso(c, r + d) : iso(c + w, r + d), Q = side === "L" ? iso(c + w, r + d) : iso(c + w, r);
+  const pt = (u, v) => [P[0] + (Q[0] - P[0]) * u, P[1] + (Q[1] - P[1]) * u - v * h];
+  return P_([pt(u0, v0), pt(u1, v0), pt(u1, v1), pt(u0, v1)]);
+}
+function boxSvg(b, col) {
+  const {c, r, w, d, h} = b, A = iso(c, r), B = iso(c + w, r), C = iso(c + w, r + d), D = iso(c, r + d), up = p => [p[0], p[1] - h];
+  return `<polygon points="${P_([D, C, up(C), up(D)])}" fill="${col}"/><polygon points="${P_([C, B, up(B), up(C)])}" fill="${shade(col, .8)}"/><polygon points="${P_([up(A), up(B), up(C), up(D)])}" fill="${shade(col, 1.1)}" stroke="${shade(col, .7)}"/>`;
+}
+function roofSvg(b) {
+  const A = iso(b.c, b.r), C = iso(b.c + b.w, b.r + b.d), x = (A[0] + C[0]) / 2, y = (A[1] + C[1]) / 2 - b.h;
+  return {
+    steam:`<rect x="${x + 8}" y="${y - 16}" width="9" height="16" fill="#8a5a3c"/><circle cx="${x + 12}" cy="${y - 22}" r="4" fill="#fff" opacity=".8"/><circle cx="${x + 16}" cy="${y - 30}" r="5" fill="#fff" opacity=".6"/>`,
+    pots:`<circle cx="${x - 10}" cy="${y - 4}" r="5" fill="#E35B4F"/><circle cx="${x + 2}" cy="${y - 7}" r="5" fill="#F7D95B"/><circle cx="${x + 13}" cy="${y - 3}" r="5" fill="#F9F0DE"/>`,
+    books:`<rect x="${x - 14}" y="${y - 8}" width="26" height="5" fill="#F7D95B"/><rect x="${x - 11}" y="${y - 13}" width="22" height="5" fill="#E35B4F"/><rect x="${x - 9}" y="${y - 18}" width="18" height="5" fill="#F2B6C6"/>`,
+    vinyl:`<ellipse cx="${x}" cy="${y - 4}" rx="17" ry="8.5" fill="#2a2118"/><ellipse cx="${x}" cy="${y - 4}" rx="6" ry="3" fill="#F2B6C6"/>`,
+    star:`<use href="#star" x="${x - 12}" y="${y - 30}" width="24" height="24" style="color:#F7D95B"/>`,
+    eye:`<ellipse cx="${x}" cy="${y - 10}" rx="16" ry="9" fill="#fff" stroke="#2a2118"/><circle cx="${x}" cy="${y - 10}" r="5.5" fill="#2F5BFF"/><circle cx="${x}" cy="${y - 10}" r="2.4" fill="#2a2118"/>`,
+    flash:`<use href="#spark" x="${x - 10}" y="${y - 28}" width="20" height="20" style="color:#F7D95B"/>`
+  }[b.roof] || "";
+}
+function bldSvg(b) {
+  const n = b.w * 3, h = b.h, u0 = (b.w - 1 + .18) / b.w, u1 = (b.w - 1 + .78) / b.w;
+  let s = boxSvg(b, b.col);
+  for (let i = 0; i < n; i++) s += `<polygon points="${face(b, "L", i / n, (i + 1) / n, .52, .68)}" fill="${b.awn[i % 2]}" stroke="rgba(0,0,0,.12)" transform="translate(0 4)"/>`;
+  s += `<polygon points="${face(b, "L", u0, u1, 0, .46)}" fill="#5A3425"/><polygon points="${face(b, "L", u0 + .06, u1 - .06, .1, .4)}" fill="#F7D95B" opacity=".8"/>`;
+  for (let i = 0; i < b.w; i++) s += `<polygon points="${face(b, "R", (i + .22) / b.w, (i + .62) / b.w, .18, .5)}" fill="#BFD9EA" stroke="rgba(0,0,0,.2)"/>`;
+  const C = iso(b.c + b.w, b.r + b.d), B = iso(b.c + b.w, b.r), sx = (C[0] + B[0]) / 2, sy = (C[1] + B[1]) / 2 - h * .8;
+  s += `<text transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) matrix(1 -.5 0 1 0 0)" text-anchor="middle" font-family="Chewy" font-size="${b.sign.length > 6 ? 11 : 13}" fill="#F9F0DE" stroke="rgba(0,0,0,.25)" stroke-width=".6" paint-order="stroke">${b.sign}</text>` + roofSvg(b);
+  return s;
+}
+function treeSvg(c, r) { const [x, y] = iso(c + .5, r + .5); return `<rect x="${x - 3}" y="${y - 16}" width="6" height="16" fill="#8a5a3c"/><circle cx="${x}" cy="${y - 32}" r="15" fill="#6FB06A"/><circle cx="${x - 9}" cy="${y - 24}" r="10" fill="#5E9E5A"/><circle cx="${x + 9}" cy="${y - 25}" r="10" fill="#7CBF76"/><circle cx="${x - 3}" cy="${y - 37}" r="5" fill="#9AD493" opacity=".7"/>`; }
+function townSvg() {
+  const D0 = iso(0, NG), C0 = iso(NG, NG), B0 = iso(NG, 0), dn = p => [p[0], p[1] + 22];
+  let g = `<polygon points="${P_([D0, C0, dn(C0), dn(D0)])}" fill="#E3B87A"/><polygon points="${P_([C0, B0, dn(B0), dn(C0)])}" fill="#C99A5E"/>`;
+  for (let r = 0; r < NG; r++) for (let c = 0; c < NG; c++) {
+    const road = r === 3 || r === 7 || c === 5, park = c <= 2 && r >= 4 && r <= 6, pond = POND.some(p => p[0] === c && p[1] === r);
+    g += `<polygon points="${P_([iso(c, r), iso(c + 1, r), iso(c + 1, r + 1), iso(c, r + 1)])}" fill="${pond ? "#8FC3F5" : road ? "#FFF3D6" : park ? ((c + r) % 2 ? "#B2D98E" : "#A9D384") : ((c + r) % 2 ? "#CBE7A9" : "#C2E19E")}" stroke="rgba(120,90,40,.12)"/>`;
+    if (!road && !pond && !BLK.has(c + "," + r) && (c * 7 + r * 13) % 5 === 0) { const [x, y] = iso(c + .5, r + .5); g += `<circle cx="${x}" cy="${y}" r="2.6" fill="${["#F2B6C6", "#F7D95B", "#F9F0DE", "#E35B4F"][(c + r) % 4]}"/>`; }
+  }
+  const E = [];
+  BLD.forEach(b => E.push({z: b.c + b.w + b.r + b.d, a: `class="bg" tabindex="0" role="button" data-b="${b.id}" aria-label="${U(b.n)}"`, s: `<title>${U(b.n)}</title>` + bldSvg(b)}));
+  TREES.forEach(([c, r]) => E.push({z: c + r + 2, a: "", s: treeSvg(c, r)}));
+  E.push({z: BENCH[0] + BENCH[1] + 2, a: `class="bg" tabindex="0" role="button" data-b="park" aria-label="${U("Park bench|公园长椅")}"`, s: `<title>${U("Park bench|公园长椅")}</title>` + boxSvg({c: BENCH[0], r: BENCH[1], w: 1, d: 1, h: 12}, "#B7764A")});
+  FINDS.forEach(([id, c, r]) => { if (!TS.found[id]) { const [x, y] = iso(c + .5, r + .5); E.push({z: c + r + 2, a: `class="fd" data-f="${id}"`, s: `<use href="#spark" x="${x - 8}" y="${y - 8}" width="16" height="16" style="color:#fff"/>`}); } });
+  const avatar = `<g id="av" data-z="0"><ellipse cx="0" cy="0" rx="10" ry="5" fill="rgba(42,33,24,.25)"/><g id="avb"><g class="lg l1"><rect x="-6" y="-12" width="5" height="12" rx="2.5" fill="#2F5BFF"/></g><g class="lg l2"><rect x="1" y="-12" width="5" height="12" rx="2.5" fill="#2F5BFF"/></g><rect x="-9" y="-30" width="18" height="20" rx="8" fill="#E35B4F"/><circle cx="0" cy="-38" r="9.5" fill="#FDE6D3"/><path d="M-10 -39a10 10 0 0 1 20 0z" fill="#2a2118"/><circle cx="-3.5" cy="-37" r="1.3" fill="#2a2118"/><circle cx="3.5" cy="-37" r="1.3" fill="#2a2118"/><path d="M-3 -33q3 3 6 0" stroke="#2a2118" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="0" cy="-49" r="3" fill="#F7D95B"/></g><g transform="translate(0 -62)"><rect id="avr" x="-20" y="-8" width="40" height="16" rx="8" fill="#FFFBF1" opacity=".95"/><text id="avt" text-anchor="middle" y="4" font-family="DM Sans" font-weight="700" font-size="10" fill="#2a2118"></text></g></g>`;
+  return g + `<g id="ents">${E.sort((a, b) => a.z - b.z).map(e => `<g data-z="${e.z}" ${e.a}>${e.s}</g>`).join("")}${avatar}</g>`;
+}
+
+// ----- state, UI, quests -----
+function setName() { const t = $("#avt"); if (!t) return; t.textContent = TS.name || "you"; $("#avr").setAttribute("width", Math.max(34, (TS.name || "you").length * 6.4 + 16)); $("#avr").setAttribute("x", -Math.max(34, (TS.name || "you").length * 6.4 + 16) / 2); $("#tnm").textContent = "✎ " + (TS.name || U("name|取名字")); }
+function tUI() {
+  const done = QUESTS.filter(q => TS.stickers[q.id]).length; $("#tqn").textContent = done + "/" + QUESTS.length; $("#tbn").textContent = Object.keys(TS.stickers).length;
+  $("#tq").innerHTML = QUESTS.map(q => { const pr = Math.min(q.max, q.p(TS)); return `<div class="qr${TS.stickers[q.id] ? " on" : ""}"><i style="--c:${q.st[1]}">${q.st[0]}</i><div style="flex:1"><b>${U(q.n)}</b><small>${U(q.d)}</small><div class="bar"><u style="width:${pr / q.max * 100}%"></u></div></div><small>${pr}/${q.max}</small></div>`; }).join("");
+}
+function qCheck() {
+  const won = [];
+  QUESTS.forEach(q => { if (!TS.stickers[q.id] && q.p(TS) >= q.max) { TS.stickers[q.id] = 1; won.push(U(q.n)); } });
+  if (!TS.stickers.all && QUESTS.every(q => TS.stickers[q.id])) { TS.stickers.all = 1; won.push(U("Mayor of the Little Town|小镇镇长")); }
+  tsSave(); tUI();
+  if (won.length) { toast(U("Sticker earned|获得贴纸") + ": " + won.join(", ") + " ✦"); burst(innerWidth / 2, innerHeight * .4, 20); beep(880, .15); }
+}
+function bookModal() {
+  const items = [...QUESTS.map(q => [q.id, q.n, q.st]), ["all", "Mayor of the Little Town|小镇镇长", ["镇", "#F7D95B"]]];
+  tmOpen(`<p class="zk">${U("sticker book|贴纸册")}</p><h3>${Object.keys(TS.stickers).length} / ${items.length}</h3><div class="stk">${items.map(([id, n, st]) => `<div class="sk${TS.stickers[id] ? " on" : ""}"><i style="--c:${st[1]}">${TS.stickers[id] ? st[0] : "?"}</i><b>${TS.stickers[id] ? U(n) : "???"}</b></div>`).join("")}</div>`);
+}
+function askName() {
+  tmOpen(`<p class="zk">${U("welcome to the little town|欢迎来到小小镇")}</p><h3>${U("What should we call you?|我们该怎么称呼你?")}</h3><input id="tin" maxlength="12" value="${TS.name}" placeholder="${U("friend|朋友")}" aria-label="name"><div class="ra"><button data-tm="name">${U("Start exploring|开始探索")}</button></div>`);
+  setTimeout(() => $("#tin") && $("#tin").focus(), 50);
+}
+function tmOpen(html) { $("#tmc").innerHTML = html + `<button class="tmx" data-tm="x" aria-label="Close">×</button>`; $("#tm").hidden = false; T.keys = {}; }
+function closeTM() { $("#tm").hidden = true; }
+function tmClick(e) {
+  const b = e.target.closest("[data-tm]"); if (e.target.id === "tm") return closeTM(); if (!b) return;
+  const a = b.dataset.tm;
+  if (a === "x") closeTM(); else if (a === "again") openB(T.cur); else if (a === "shoot") shoot();
+  else if (a === "accept") { TS.chal++; tsSave(); qCheck(); b.textContent = U("Accepted ✓|已接受 ✓"); b.disabled = true; }
+  else if (a === "name") { TS.name = ($("#tin").value.trim() || U("friend|朋友")).slice(0, 12); tsSave(); setName(); closeTM(); }
+}
+const listen = (t, a) => `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(t + " " + a)}" target="_blank" rel="noopener">${U("listen ↗|去听 ↗")}</a>`;
+function shop(id, kind, html, again, extra) { T.cur = id; tmOpen(`<p class="zk">${kind}</p>${html}<div class="ra">${extra || ""}${again ? `<button data-tm="again">${U(again)}</button>` : ""}</div>`); }
+function miniAv(tilt) { return `<g transform="translate(50 92) rotate(${tilt})"><rect x="-17" y="-40" width="34" height="38" rx="14" fill="#E35B4F"/><circle cx="0" cy="-54" r="17" fill="#FDE6D3"/><path d="M-18 -56a18 18 0 0 1 36 0z" fill="#2a2118"/><circle cx="-6" cy="-52" r="2.2" fill="#2a2118"/><circle cx="6" cy="-52" r="2.2" fill="#2a2118"/><path d="M-5 -45q5 5 10 0" stroke="#2a2118" stroke-width="2" fill="none" stroke-linecap="round"/></g>`; }
+function frame() { return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${rnd(["#F7D95B", "#F2B6C6", "#BFD9EA", "#E35B4F", "#9B7BEA"])}"/>${miniAv(Math.round(Math.random() * 20 - 10))}<use href="${rnd(["#star", "#cherry", "#flower", "#smile", "#spark"])}" x="${Math.random() > .5 ? 6 : 66}" y="8" width="28" height="28" style="color:#fff"/></svg>`; }
+function shoot() {
+  const st = $("#tstrip"), btn = document.querySelector('[data-tm="shoot"]'); btn.disabled = true; let i = 0; st.innerHTML = "";
+  const go = () => { if (i < 4) { const d = document.createElement("div"); d.innerHTML = frame(); st.appendChild(d.firstChild); st.lastChild.classList.add("flash"); beep(1000, .08); i++; setTimeout(go, 650); } else { TS.photo = true; tsSave(); qCheck(); btn.disabled = false; btn.textContent = U("Again|再拍一次"); } };
+  go();
+}
+function openB(id) {
+  TS.visited[id] = 1; tsSave(); const z = lang === "zh";
+  if (id === "cafe") shop(id, U("café|咖啡店"), `<h3>${U(rnd(TQ.cafe))}</h3><small>${U("Take your time. There is no wrong answer.|慢慢想,没有标准答案。")}</small>`, "Another question|换一个问题");
+  else if (id === "books") shop(id, U("bookstore|书店"), `<h3>${U(rnd([...TQ.books, WANDER.quote.t]))}</h3><small>${U("A page picked for you.|替你翻到的一页。")}</small>`, "Turn the page|翻页");
+  else if (id === "vintage") shop(id, U("vintage shop|古着店"), `<h3>${U(rnd(TQ.vintage))}</h3><p><b>RM ${(Math.random() * 9 + 1).toFixed(2)}</b> · ${U("one of a kind|独一无二")}</p>`, "Browse more|再逛逛");
+  else if (id === "curio") shop(id, U("curiosity shop|奇物店"), `<h3>${U(rnd(TQ.curio))}</h3><small>${U("A tiny challenge, if you want it.|一个小挑战,想接就接。")}</small>`, "Another challenge|换一个挑战", `<button data-tm="accept">${U("Accept ✓|接受 ✓")}</button>`);
+  else if (id === "park") shop(id, U("park bench|公园长椅"), `<div class="breath"></div><h3>${U(rnd(TQ.park))}</h3>`, "Another thought|换一个");
+  else if (id === "flower") {
+    const col = rnd(TQ.fl.col), n = 5 + Math.floor(Math.random() * 4), name = [U(rnd(TQ.fl.adj)), U(col[0]), U(rnd(TQ.fl.kind))].join(z ? "" : " "), mid = col[1] === "#F7D95B" ? "#E35B4F" : "#F7D95B";
+    shop(id, U("flower shop|花店"), `<svg class="bloom" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 60V125" stroke="#5E9E5A" stroke-width="5"/><ellipse cx="62" cy="100" rx="12" ry="6" fill="#6FB06A" transform="rotate(-25 62 100)"/>${Array.from({length: n}, (_, i) => `<ellipse cx="50" cy="28" rx="11" ry="20" fill="${col[1]}" stroke="rgba(0,0,0,.12)" transform="rotate(${i * 360 / n} 50 52)"/>`).join("")}<circle cx="50" cy="52" r="11" fill="${mid}"/></svg><h3 style="text-align:center">${name}</h3><p style="text-align:center">${U(rnd(TQ.fl.note))}</p>`, "Another bloom|再来一朵");
+  } else if (id === "records") {
+    const d = rnd(TQ.songs);
+    shop(id, U("record store|唱片行"), `<p><b>${U("on repeat this week|本周循环中")}</b></p>${WANDER.songs.map(a => `<p>♪ ${a[0]} · ${a[1]} ${listen(a[0], a[1])}</p>`).join("")}<hr style="opacity:.2;margin:12px 0"><p><b>${U("from the dig box|从试听箱里翻到的")}</b></p><h3>${d[0]}</h3><p>${d[1]} · ${U(d[2])} ${listen(d[0], d[1])}</p>`, "Dig for another|再翻一张");
+  } else if (id === "booth") {
+    shop(id, U("photo booth|拍贴机"), `<h3>${U("Four frames. Make a face.|四格,做个表情。")}</h3><div class="strip" id="tstrip"></div>`, "", `<button data-tm="shoot">${U("Take photos|开拍")}</button>`);
+  }
+  qCheck();
+}
+function collect(f) {
+  const [id, , , kind] = f; TS.found[id] = 1; tsSave(); const el = T.el.svg.querySelector(`[data-f="${id}"]`); if (el) el.remove(); burst(innerWidth / 2, innerHeight * .45, 10); beep(1000, .1);
+  const n = ["f1", "f2", "f3"].filter(k => TS.found[k]).length;
+  if (kind === "flower") toast(U("Hidden flower found|找到一朵野花") + ` ${n}/3 ✦`);
+  else if (kind === "obj") toast(U({key: "A brass key|一把黄铜钥匙", glove: "A single glove|一只手套", scope: "A tiny telescope|一支小望远镜"}[id]) + " ✦");
+  else if (kind === "cat") shop(id, U("a find|发现"), `<h3>${U("You found Mochi, the shy cat.|你找到了害羞的小猫“麻糬”。")}</h3><p>${U("She pretends not to know you. She absolutely knows you.|她假装不认识你,其实认得很。")}</p>`, "");
+  else if (kind === "card") shop(id, U("a mysterious postcard|神秘的明信片"), `<h3>${U("Wish you were here. (You are.)|真希望你在这里。(你就在。)")}</h3><p>${U("— signed, the Moon, who sees everything|——月亮敬上,它什么都看得见")}</p>`, "");
+  else if (kind === "note") shop(id, U("a secret message|秘密讯息"), `<h3>${U("The best shop is the one you walk into by accident.|最好的店,是你不小心走进去的那一间。")}</h3><p>${U("Pinned to the fence. Someone wanted you to find it.|钉在围栏上,有人希望你看到。")}</p>`, "");
+  qCheck();
+}
+
+// ----- movement -----
+function bfs(a, b) {
+  if (a[0] === b[0] && a[1] === b[1]) return []; const key = (c, r) => c + "," + r, prev = {[key(...a)]: null}, q = [a];
+  while (q.length) { const [c, r] = q.shift(); for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nc = c + dc, nr = r + dr, k = key(nc, nr);
+    if (!(k in prev) && free(nc, nr)) { prev[k] = [c, r]; if (nc === b[0] && nr === b[1]) { const path = []; let cur = [nc, nr]; while (cur && !(cur[0] === a[0] && cur[1] === a[1])) { path.unshift(cur); cur = prev[key(...cur)]; } return path; } q.push([nc, nr]); } } }
+  return null;
+}
+function goTo(t, want) { const p = bfs(T.pos, t); if (!p) return; T.path = p; T.want = want || null; if (!p.length && want) { T.want = null; openB(want); } }
+function sortAv() { const av = T.el.av, z = (T.mv ? T.mv.to : T.pos).reduce((a, b) => a + b, 0) + 2; av.dataset.z = z; let ref = null; for (const e of T.el.ents.children) { if (e === av) continue; if (+e.dataset.z > z) { ref = e; break; } } T.el.ents.insertBefore(av, ref); }
+function arrived() {
+  const [c, r] = T.pos, f = FINDS.find(x => x[1] === c && x[2] === r && !TS.found[x[0]]); if (f) collect(f);
+  T.el.svg.querySelectorAll(".fd").forEach(el => { const fd = FINDS.find(x => x[0] === el.dataset.f); el.classList.toggle("on", Math.abs(fd[1] - c) + Math.abs(fd[2] - r) <= 2); });
+  const b = BLD.find(b => { const d = doorOf(b); return d[0] === c && d[1] === r; }); T.door = b ? b.id : (c === BENCH_DOOR[0] && r === BENCH_DOOR[1] ? "park" : null);
+  const en = $("#tenter"); en.hidden = !T.door || !!T.path.length; if (T.door) en.textContent = U("Enter|进入") + " " + U((BLD.find(x => x.id === T.door) || {n: "Park bench|公园长椅"}).n) + "  (E)";
+  if (!T.path.length && T.want && T.door === T.want) { const id = T.want; T.want = null; openB(id); }
+}
+function tick(now) {
+  if (open !== "wander" || !$("#tsvg")) { T.raf = 0; return; }
+  T.raf = requestAnimationFrame(tick); const dt = Math.min(.05, (now - T.last) / 1000); T.last = now;
+  if (!T.mv && !tmOpenQ()) {
+    let nx = null; if (T.path.length) nx = T.path.shift(); else { const k = T.keys, d = k.up ? [0, -1] : k.down ? [0, 1] : k.left ? [-1, 0] : k.right ? [1, 0] : null; if (d && free(T.pos[0] + d[0], T.pos[1] + d[1])) nx = [T.pos[0] + d[0], T.pos[1] + d[1]]; }
+    if (nx) { T.mv = {to: nx, t: 0}; sortAv(); $("#tenter").hidden = true; }
+  }
+  let [px, py] = iso(T.pos[0] + .5, T.pos[1] + .5);
+  if (T.mv) { T.mv.t += dt / .2; const [tx, ty] = iso(T.mv.to[0] + .5, T.mv.to[1] + .5), k = Math.min(1, T.mv.t); px += (tx - px) * k; py += (ty - py) * k; if (k >= 1) { T.pos = T.mv.to; T.mv = null; arrived(); } }
+  T.el.av.setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)})`); T.el.av.classList.toggle("walking", !!T.mv);
+}
+function tileAt(e) { const svg = T.el.svg, pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()), u = (p.x - OX) / (TW / 2), v = (p.y - OY) / (TH / 2); return [Math.floor((u + v) / 2), Math.floor((v - u) / 2)]; }
+function goB(id) { if (id === "park") return goTo(BENCH_DOOR, "park"); const b = BLD.find(x => x.id === id); goTo(doorOf(b), id); }
+function townWire() {
+  tsLoad(); const svg = $("#tsvg"); svg.innerHTML = townSvg(); T.el = {svg, av: $("#av"), ents: $("#ents")}; T.path = []; T.mv = null; T.want = null;
+  setName(); tUI(); sortAv(); arrived();
+  svg.onpointerup = e => { if (tmOpenQ()) return; const g = e.target.closest("[data-b]"); if (g) return goB(g.dataset.b); const t = tileAt(e); T.keys = {}; if (free(t[0], t[1])) goTo(t); };
+  svg.onkeydown = e => { if (e.key === "Enter") { const g = e.target.closest("[data-b]"); if (g) goB(g.dataset.b); } };
+  $("#town").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; const a = b.dataset.t; if (a === "name") askName(); else if (a === "book") bookModal(); else if (a === "quests") $("#tq").hidden = !$("#tq").hidden; };
+  $("#tm").onclick = tmClick; $("#tenter").onclick = () => T.door && openB(T.door);
+  $("#tpad").querySelectorAll("button").forEach(b => { const k = b.dataset.k; b.onpointerdown = e => { e.preventDefault(); T.keys[k] = true; T.path = []; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => { T.keys[k] = false; }; });
+  T.last = performance.now(); if (!T.raf) T.raf = requestAnimationFrame(tick);
+  if (!TS.name) askName();
+}
+const KEYS = {ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", TS: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right"};
+addEventListener("keydown", e => {
+  if (open !== "wander" || !$("#tsvg") || tmOpenQ() || !$("#qz").hidden || !$("#lb").hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const m = KEYS[e.key]; if (m) { e.preventDefault(); T.keys[m] = true; T.path = []; T.want = null; } else if ((e.key === "e" || e.key === "E") && T.door) openB(T.door);
+});
+addEventListener("keyup", e => { const m = KEYS[e.key]; if (m) T.keys[m] = false; });
+addEventListener("blur", () => { T.keys = {}; });
+
+// ===== QUIZZES: edit freely. Text is "English|中文". Each answer = ["English|中文", resultKey] =====
+const QZ = {
+  soda:{title:"Which soda are you?|你是哪一款汽水?",q:[
+    ["Saturday morning, you are most likely…|周末早上,你最可能…",[["sleeping until you wake up|睡到自然醒","m"],["wandering out with no plan|出门乱逛","l"],["staring into space with headphones|戴着耳机发呆","r"],["already starting something new|已经在做一件新事","c"]]],
+    ["Pick a seat.|选一个座位。",[["by the window|靠窗的位置","r"],["the middle of the counter|吧台中间","c"],["a corner sofa|角落的沙发","s"],["near the door, easy to leave|门口,方便溜走","l"]]],
+    ["Your friends say you’re like…|朋友形容你像……",[["a warm breeze|一阵暖风","s"],["a surprise party|一个惊喜","c"],["a slow song|一首慢歌","r"],["a cup of cocoa|一杯热可可","m"]]],
+    ["Which small gift do you want?|最想收到哪种小礼物?",[["a handwritten card|手写的小卡片","s"],["an instant photo|一张拍立得","l"],["a weird sticker|一个怪怪的贴纸","c"],["a good packet of biscuits|一包好吃的饼干","m"]]],
+    ["It starts to rain. You…|下雨了,你会…",[["walk slowly under an umbrella|撑伞慢慢走","r"],["run out into it|跑进雨里","l"],["duck into a café|躲进咖啡店","m"],["take a photo of it|拍一张照片","s"]]]],
+   r:{r:["Ramune|弹珠汽水","#2F5BFF","#F9F0DE","Quiet and a bit dreamy. Not loud, but there is a whole sea inside.|安静又有点梦幻。你不吵,但心里有一整个海。"],
+      c:["Cherry Cola|樱桃可乐","#E35B4F","#2a2118","Direct, fizzy, sparkling. The room wakes up when you walk in.|直接、有劲、闪闪发光。你一出现,房间就醒了。"],
+      l:["Lemon Soda|柠檬汽水","#F7D95B","#2a2118","Bright, restless, up for anything. You put bubbles in ordinary days.|清爽、爱动、说走就走。你让普通的一天有了气泡。"],
+      s:["Strawberry Milk Soda|草莓牛奶汽水","#F2B6C6","#2a2118","Gentle and observant. You remember the small things people say.|温柔又细心。你记得别人说过的小事。"],
+      m:["Cream Soda|奶油苏打","#F2E3D0","#2a2118","Warm, dependable, good at living. People like to sit near you.|温暖、可靠、很会生活。你是大家想靠近的那种人。"]}},
+  joy:{title:"Small joy|小确幸",q:[
+    ["A free hour appears. You…|突然多出一个小时。你会…",[["get a drink and sit somewhere nice|买杯饮料,找个好位子坐下","a"],["take the long way home|绕远路回家","b"],["tidy a drawer, just because|没理由地整理一个抽屉","c"],["send someone something silly|给某人传一个傻傻的东西","d"]]],
+    ["Pick a sound.|选一个声音。",[["a can opening|易拉罐打开的声音","a"],["footsteps on wet pavement|湿漉漉路面上的脚步声","b"],["pages turning|翻书页的声音","c"],["a group chat laughing|群里一起笑的声音","d"]]],
+    ["Your bag always has…|你的包里总有…",[["something to drink|一瓶喝的","a"],["headphones|耳机","b"],["a tiny object you found|一个捡来的小东西","c"],["a spare charger for a friend|给朋友备用的充电线","d"]]],
+    ["Best kind of weather?|最喜欢的天气?",[["hot, with an iced drink|大热天,配一杯冰的","a"],["cloudy with a breeze|有风的阴天","b"],["rain on the window|雨打在窗上","c"],["a warm night out|温暖的夜晚,出门去","d"]]],
+    ["A small gift. Which one?|一份小礼物,选哪个?",[["a really good drink|一杯很棒的饮料","a"],["a map with notes on it|写了笔记的地图","b"],["beautiful stationery|好看的文具","c"],["a funny card|一张好笑的卡片","d"]]]],
+   r:{a:["The first sip|第一口","#F7D95B","#2a2118","Your joy lives in beginnings: the first sip of a cold drink, the first page of a book, the quiet first minute of a day.|你的快乐住在「开始」里:第一口冰饮、一本书的第一页、一天里最安静的第一分钟。"],
+      b:["The long way home|绕远路回家","#F2B6C6","#2a2118","You find happiness off the route: a random street, a side alley, a shop you have never entered.|你的快乐在路线之外:一条陌生的街、一条小巷、一间没进去过的店。"],
+      c:["The perfect corner|刚刚好的角落","#2F5BFF","#F9F0DE","You love things being just right: a tidy shelf, a good mug, one seat that fits you exactly.|你喜欢刚刚好的东西:整齐的架子、顺手的杯子、一个完全合身的座位。"],
+      d:["The sudden laugh|突然的笑","#E35B4F","#2a2118","Your joy is other people: a silly text, a shared look, a joke only two of you understand.|你的快乐是人:一条傻傻的讯息、一个眼神、只有你们俩懂的笑话。"]}}
+};
+const U = x => S(x)[lang === "zh" ? 1 : 0], U2 = x => S(x)[lang === "zh" ? 0 : 1];
+let qk, qi, qs;
+function greet() { try { const v = JSON.parse(localStorage.getItem("lpc-soda") || "null"); if (v) return lang === "zh" ? `欢迎回来,${v[1]}。` : `welcome back, ${v[0].toLowerCase()}.`; } catch (e) {} return t("idle")[0]; }
+function openQuiz(k) { qk = k; $("#qx").textContent = "← " + U("Back to Play|回到玩"); $("#qz").hidden = false; $("#qz").scrollTop = 0; k === "game" ? gIntro() : (qi = 0, qs = {}, qRender()); }
+$("#qx").onclick = () => $("#qz").hidden = true;
+function qRender() {
+  const Q = QZ[qk], cur = Q.q[qi];
+  $("#qdots").innerHTML = Q.q.map((_, i) => `<i class="${i < qi ? "done" : i === qi ? "on" : ""}"></i>`).join("");
+  $("#qbody").innerHTML = `<p class="qk">${qi + 1} / ${Q.q.length} · ${U(Q.title)}</p><h2 class="qq">${U(cur[0])}</h2>` + cur[1].map(o => `<button class="qo" data-k="${o[1]}">${U(o[0])}<small>${U2(o[0])}</small></button>`).join("");
+}
+$("#qbody").addEventListener("click", e => {
+  const b = e.target.closest(".qo"); if (!b) return; b.classList.add("pk"); beep(660, .06); qs[b.dataset.k] = (qs[b.dataset.k] || 0) + 1;
+  setTimeout(() => { if (++qi < QZ[qk].q.length) qRender(); else qDone(); }, 240);
+});
+function qDone() {
+  const Q = QZ[qk], k = Object.keys(qs).sort((a, b) => qs[b] - qs[a])[0], r = Q.r[k], a = S(r[0]), again = () => openQuiz(qk);
+  if (qk === "soda") { try { localStorage.setItem("lpc-soda", JSON.stringify(a)); } catch (e) {} }
+  const cp = qk === "soda" ? (lang === "zh" ? `我是「${a[1]}」,来测测你是哪一款汽水 · 小小游乐部` : `I’m ${a[0]}! Which soda are you? · The Little Play Club`) : (lang === "zh" ? `我的小确幸是「${a[1]}」 · 小小游乐部` : `My kind of small joy: ${a[0]} · The Little Play Club`);
+  showResult(qk === "soda" ? "you are|你是" : "your small joy is|你的小确幸是", r[0], r[1], r[2], r[3], cp, again);
+}
+function showResult(lb, nm, bg, fg, ds, cp, again) {
+  $("#qdots").innerHTML = "";
+  $("#qbody").innerHTML = `<div class="rc" style="--rb:${bg};--rf:${fg}"><small>${U(lb)}</small><h3>${U(nm)}</h3><span class="z">${U2(nm)}</span><p>${U(ds)}</p></div><div class="ra"><button id="qa">${U("Again|再来一次")}</button><button id="qc">${U("Copy result|复制结果")}</button><button id="qb">${U("Back to Play|回到玩")}</button></div>`;
+  burst(innerWidth / 2, innerHeight * .3, 18); beep(880, .12);
+  $("#qa").onclick = again; $("#qb").onclick = () => $("#qz").hidden = true;
+  $("#qc").onclick = e => { try { navigator.clipboard.writeText(cp); } catch (x) {} e.target.textContent = U("Copied ✓|已复制 ✓"); };
+}
+
+// ===== the tiny game: catch the gumballs =====
+function gIntro() {
+  $("#qdots").innerHTML = "";
+  $("#qbody").innerHTML = `<p class="qk">${U("game|小游戏")}</p><h2 class="qq">${U("Catch the gumballs|接住扭蛋球")}</h2><p>${U("Tap or click as many as you can in 20 seconds. The eye is worth three.|20 秒内尽量多点。那只眼睛算三分。")}</p><div class="ra"><button id="gGo">${U("Start|开始")}</button></div>`;
+  $("#gGo").onclick = gPlay;
+}
+function gPlay() {
+  $("#qbody").innerHTML = `<div class="hud"><span id="gS">0</span><span id="gT">20</span></div><div class="arena" id="ar"></div>`;
+  const ar = $("#ar"), W = ar.clientWidth, H = ar.clientHeight, cols = ["#E35B4F", "#2F5BFF", "#F2B6C6", "#F9F0DE", "#2E8B57", "#F0338F", "#9B7BEA", "#F2631E"];
+  let balls = [], score = 0, left = 20, spawn = 0, last = performance.now(), run = true;
+  const stop = () => { run = false; clearInterval(tm); };
+  const tm = setInterval(() => { if ($("#qz").hidden || qk !== "game") return stop(); $("#gT").textContent = --left; if (left <= 0) { stop(); gEnd(score); } }, 1000);
+  (function step(now) {
+    if (!run) return; const dt = Math.min(.05, (now - last) / 1000); last = now; spawn -= dt;
+    if (spawn <= 0) {
+      spawn = .4 + Math.random() * .3; const eye = Math.random() < .1, d = 54 + Math.random() * 30, e = document.createElement("button");
+      e.className = "gb" + (eye ? " eye" : ""); e.style.cssText = `--d:${d}px;--c:${cols[Math.floor(Math.random() * cols.length)]};left:${Math.random() * (W - d)}px`; e.setAttribute("aria-label", "gumball");
+      if (eye) e.innerHTML = '<i class="iris"><i></i></i>';
+      const b = {e, y: -d, v: (150 + Math.random() * 130) * H / 440};
+      e.onpointerdown = ev => { ev.preventDefault(); const r = e.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 8); score += eye ? 3 : 1; $("#gS").textContent = score; beep(eye ? 1000 : 760, .06); e.remove(); b.dead = true; };
+      ar.appendChild(e); balls.push(b);
+    }
+    for (const b of balls) { if (b.dead) continue; b.y += b.v * dt; b.e.style.transform = `translateY(${b.y}px)`; if (b.y > H) { b.e.remove(); b.dead = true; } }
+    balls = balls.filter(b => !b.dead); requestAnimationFrame(step);
+  })(performance.now());
+}
+function gEnd(score) {
+  let best = 0; try { best = +localStorage.getItem("lpc-best") || 0; if (score > best) { best = score; localStorage.setItem("lpc-best", best); } } catch (e) { best = score; }
+  const tier = score < 8 ? ["Gentle observer|温柔的观察者", "#F2B6C6"] : score < 16 ? ["Quick fingers|手速不错", "#F7D95B"] : ["Gumball menace|扭蛋小霸王", "#E35B4F"], a = S(tier[0]);
+  showResult(`you caught ${score}|你接住了 ${score} 颗`, tier[0], tier[1], "#2a2118", `Best so far: ${best}|目前最高纪录:${best}`,
+    lang === "zh" ? `我在接扭蛋球里接住了 ${score} 颗,称号「${a[1]}」 · 小小游乐部` : `I caught ${score} gumballs: ${a[0]}. · The Little Play Club`, gIntro);
+}
+
+// ===== LOOK: six photos in, one card out. Everything happens in the visitor's browser; nothing is uploaded =====
+const LK = {f: Array(6).fill(null), u: Array(6).fill(null), card: null};
+// Aesthetic names: [name, description], "English|中文". Edit freely.
+const AE = {
+  film:["Quiet Film Soul|安静的胶片灵魂","You notice the muted, grainy in-between moments. Your week looks like a film still.|你留意那些安静、带颗粒的瞬间。你的一周像一帧电影剧照。"],
+  cloud:["Soft Cloud Collector|温柔的云朵收藏家","Pale, airy and gentle. You collect light that feels like a deep breath.|淡淡的、轻轻的。你收集的光,像一次深呼吸。"],
+  sun:["Sunshine Sticker|阳光贴纸","Warm, bold and a little loud, in the best way. You pick colours that wave back.|温暖、大胆、有点吵,但是好的那种。你选的颜色会跟你招手。"],
+  pool:["Pool Day Dreamer|泳池白日梦","Bright blues and cool bursts. Your photos feel like a summer that never ends.|明亮的蓝和凉凉的色块。你的照片像一个不会结束的夏天。"],
+  candy:["Candy Wrapper Eye|糖纸之眼","Saturated, playful, impossible to ignore. You spot the sweetest colours in a crowd.|饱和、俏皮、让人移不开眼。你总能在人群里找到最甜的颜色。"],
+  golden:["Golden Hour Collector|黄金时刻收藏家","Warm light and long shadows. You keep reaching for the last good light of the day.|暖暖的光、长长的影。你总在追一天里最后的好光线。"],
+  candle:["Candlelight Keeper|烛光守护者","Dim, warm and cosy. You love the glow of rooms after dark.|昏黄、温暖、很舒服。你爱天黑后房间里的那一点光。"],
+  sky:["Sky Chaser|追天空的人","Cool, clear and airy. You keep looking up.|清凉、通透、很轻。你总是抬头看。"],
+  midnight:["Midnight Wanderer|午夜漫游者","Deep tones and quiet streets. Your favourite hour is a late one.|深色调和安静的街。你最爱的时刻是深夜。"],
+  everyday:["Everyday Magician|日常魔术师","No single look, just a good eye for ordinary things that glow a little.|没有固定的风格,只是很会发现平凡事物里的那一点光。"]
+};
+function aesth(st) {
+  const warm = st.w > .05, cool = st.w < -.03, bright = st.l > .5, vivid = st.s > .42, muted = st.s < .18;
+  return muted ? (bright ? "cloud" : "film") : vivid ? (warm ? "sun" : cool ? "pool" : "candy") : warm ? (bright ? "golden" : "candle") : cool ? (bright ? "sky" : "midnight") : "everyday";
+}
+function lkHtml() {
+  return `<section class="lk" id="lk"><p class="snote" style="margin:0 0 14px">${U("Photos stay on your device. Nothing is uploaded.|照片只留在你的设备上,不会被上传。")}</p><div class="slots" id="slots"></div><input type="file" id="fileIn" accept="image/*" multiple hidden>
+  <div class="lkbar"><span id="lkN"></span><button class="alt" id="lkPick">${U("Choose photos|选照片")}</button><button id="lkGo">${U("Make my card|做我的卡片")}</button></div><div class="lkout" id="lkOut"></div></section>`;
+}
+function lkSlots() {
+  $("#slots").innerHTML = LK.f.map((f, i) => `<div class="sl${f ? " on" : ""}"${f ? ` style="--u:url('${LK.u[i]}')"` : ""}><button class="sp" data-i="${i}" aria-label="${U("Add photo|添加照片")} ${i + 1}"><b>${f ? "" : "+"}</b><small>${i + 1}</small></button>${f ? `<button class="sx" data-x="${i}" aria-label="${U("Remove|移除")}">×</button>` : ""}</div>`).join("");
+  const n = LK.f.filter(Boolean).length; $("#lkN").textContent = n + " / 6"; $("#lkGo").disabled = n < 6;
+}
+function lkAdd(files, at) {
+  const list = [...files].filter(f => f.type.startsWith("image/")); if (!list.length) return;
+  LK.card = null; { const o = $("#lkOut"); if (o) o.innerHTML = ""; }          // photos changed: the old card is stale
+  if (at == null && LK.f.every(Boolean)) { LK.u.forEach(u => u && URL.revokeObjectURL(u)); LK.f.fill(null); LK.u.fill(null); }   // all six full: a new batch replaces them
+  list.forEach((f, j) => {
+    const i = j === 0 && at != null ? at : LK.f.findIndex(x => !x); if (i < 0) return;
+    if (LK.u[i]) URL.revokeObjectURL(LK.u[i]); LK.f[i] = f; LK.u[i] = URL.createObjectURL(f);
+  });
+  if (list.length > 6 - LK.f.filter(Boolean).length + (at != null ? 1 : 0)) toast(U("Only six fit on a card ✦|一张卡片只放得下六张 ✦"));
+  lkSlots();
+}
+function lkWire() {
+  lkSlots(); const fi = $("#fileIn"); LK.at = null;
+  $("#slots").onclick = e => {
+    const x = e.target.closest(".sx"); if (x) { const i = +x.dataset.x; URL.revokeObjectURL(LK.u[i]); LK.f[i] = LK.u[i] = null; LK.card = null; $("#lkOut").innerHTML = ""; lkSlots(); return; }
+    const p = e.target.closest(".sp"); if (p) { LK.at = +p.dataset.i; fi.click(); }
+  };
+  $("#lkPick").onclick = () => { LK.at = null; fi.click(); };
+  fi.onchange = () => { lkAdd(fi.files, LK.at); LK.at = null; fi.value = ""; };
+  $("#lkGo").onclick = lkMake;
+  const box = $("#lk"); box.ondragover = e => e.preventDefault(); box.ondrop = e => { e.preventDefault(); lkAdd(e.dataTransfer.files, null); };
+  if (LK.card) lkShow();
+}
+async function lkBitmap(f) {
+  try { return await createImageBitmap(f, {imageOrientation: "from-image"}); }
+  catch (e) { return await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(f); }); }
+}
+function cover(c, im, x, y, w, h) {
+  const r = Math.max(w / im.width, h / im.height), sw = w / r, sh = h / r;
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h); c.restore();
+}
+function lkStats(b) {   // brightness, colourfulness, warmth, and a five-colour palette
+  const bins = {}; let L = 0, S_ = 0, Wm = 0, n = 0;
+  b.forEach(im => {
+    const c = document.createElement("canvas"); c.width = c.height = 48; const x = c.getContext("2d", {willReadFrequently: true}); cover(x, im, 0, 0, 48, 48);
+    const d = x.getImageData(0, 0, 48, 48).data;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], bl = d[i + 2], mx = Math.max(r, g, bl), mn = Math.min(r, g, bl), s = mx ? (mx - mn) / mx : 0;
+      L += (.2126 * r + .7152 * g + .0722 * bl) / 255; S_ += s; Wm += (r - bl) / 255; n++;
+      const k = (r >> 5) << 6 | (g >> 5) << 3 | (bl >> 5), o = bins[k] || (bins[k] = {r: 0, g: 0, b: 0, n: 0, s: 0}); o.r += r; o.g += g; o.b += bl; o.n++; o.s += s;
+    }
+  });
+  const arr = Object.values(bins).map(o => ({c: [o.r / o.n, o.g / o.n, o.b / o.n], sc: o.n * (.5 + o.s / o.n)})).sort((a, b) => b.sc - a.sc), pal = [], dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  for (const th of [70, 45, 0]) for (const o of arr) if (pal.length < 5 && pal.every(p => dist(p, o.c) > th)) pal.push(o.c);
+  return {l: L / n, s: S_ / n, w: Wm / n, pal: pal.map(c => "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join(""))};
+}
+async function lkFonts() {
+  const zh = Object.values(AE).flat().map(v => S(v)[1]).join("") + "小小游乐部这周我喜欢的六张本周的颜色暖度亮度色彩";
+  await Promise.all([document.fonts.load('64px "ZCOOL KuaiLe"', zh), document.fonts.load("64px Chewy"), document.fonts.load('700 22px "DM Sans"'), document.fonts.load('500 26px "DM Sans"'), document.fonts.load('500 26px "Noto Sans TC"', zh)]);
+}
+function drawCard(b, st, ae) {
+  const W = 1080, H = 1520, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d"), z = lang === "zh", cl = v => Math.max(0, Math.min(1, v));
+  x.fillStyle = "#F9F0DE"; x.fillRect(0, 0, W, H); x.fillStyle = "rgba(138,74,51,.07)";
+  for (let i = 14; i < W; i += 28) for (let j = 14; j < H; j += 28) { x.beginPath(); x.arc(i, j, 2, 0, 7); x.fill(); }
+  const fnt = (t, s) => /[\u4e00-\u9fff]/.test(t) ? `${s}px "ZCOOL KuaiLe"` : `${s}px Chewy`;
+  const pair = (str, px, py, s1, c1, s2, c2, al) => { const a = S(str), p = z ? a[1] : a[0], q = z ? a[0] : a[1]; x.textAlign = al; x.fillStyle = c1; x.font = fnt(p, s1); x.fillText(p, px, py); x.fillStyle = c2; x.font = fnt(q, s2); x.fillText(q, px, py + s2 + 10); };
+  x.textAlign = "left"; x.fillStyle = "#E35B4F"; x.font = '64px "ZCOOL KuaiLe"'; x.fillText("小小游乐部", 60, 112); x.fillStyle = "#2F5BFF"; x.font = "32px Chewy"; x.fillText("The Little Play Club", 64, 154);
+  x.textAlign = "right"; x.fillStyle = "#8A4A33"; x.font = '700 22px "DM Sans"'; x.fillText(new Date().toLocaleDateString(z ? "zh-CN" : "en-GB", {day: "numeric", month: "short", year: "numeric"}).toUpperCase(), W - 60, 110);
+  const fw = 300, fh = 350, gap = 30, x0 = (W - (fw * 3 + gap * 2)) / 2 + fw / 2, y0 = 240 + fh / 2, rot = [-2.4, 1.6, -1.2, 1.8, -2, 1.2], tape = ["#F7D95B", "#F2B6C6", "#F7D95B", "#F2B6C6", "#F7D95B", "#F2B6C6"];
+  b.forEach((im, i) => {
+    const cx = x0 + (i % 3) * (fw + gap), cy = y0 + ((i / 3) | 0) * (fh + 34), pad = 16; x.save(); x.translate(cx, cy); x.rotate(rot[i] * Math.PI / 180);
+    x.shadowColor = "rgba(90,50,20,.28)"; x.shadowBlur = 22; x.shadowOffsetY = 10; x.fillStyle = "#FFFBF1"; x.fillRect(-fw / 2, -fh / 2, fw, fh); x.shadowColor = "transparent";
+    cover(x, im, -fw / 2 + pad, -fh / 2 + pad, fw - pad * 2, fh - pad * 2 - 34);
+    x.textAlign = "left"; x.fillStyle = "#8A4A33"; x.font = "24px Chewy"; x.fillText("no." + (i + 1), -fw / 2 + pad, fh / 2 - 14);
+    x.fillStyle = tape[i]; x.globalAlpha = .85; x.rotate((i % 2 ? 6 : -6) * Math.PI / 180); x.fillRect(-46, -fh / 2 - 12, 92, 26); x.restore();
+  });
+  x.textAlign = "center"; x.fillStyle = "#8A4A33"; x.font = '700 20px "DM Sans"'; x.fillText(U("THIS WEEK’S COLOURS|本周的颜色").toUpperCase(), W / 2, 1066);
+  st.pal.forEach((c, i) => { const cx = W / 2 + (i - 2) * 100, cy = 1134; x.fillStyle = c; x.beginPath(); x.arc(cx, cy, 40, 0, 7); x.fill(); x.fillStyle = "rgba(255,255,255,.35)"; x.beginPath(); x.arc(cx - 13, cy - 14, 11, 0, 7); x.fill(); });
+  pair(ae[0], W / 2, 1270, 78, "#E35B4F", 36, "#2F5BFF", "center");
+  const txt = S(ae[1])[z ? 1 : 0]; x.fillStyle = "#5A3425"; x.font = z ? '500 27px "Noto Sans TC"' : '500 27px "DM Sans"';
+  const words = z ? [...txt] : txt.split(" "), sep = z ? "" : " "; let line = "", yy = 1372;
+  for (const w of words) { const t = line ? line + sep + w : w; if (x.measureText(t).width > 900 && line) { x.fillText(line, W / 2, yy); yy += 38; line = w; } else line = t; }
+  x.fillText(line, W / 2, yy);
+  x.fillStyle = "#8A4A33"; x.font = '700 20px "DM Sans"';
+  x.fillText(z ? `暖度 ${Math.round(cl((st.w + .15) / .3) * 100)}% · 亮度 ${Math.round(st.l * 100)}% · 色彩 ${Math.round(cl(st.s / .6) * 100)}%` : `WARM ${Math.round(cl((st.w + .15) / .3) * 100)}% · BRIGHT ${Math.round(st.l * 100)}% · COLOURFUL ${Math.round(cl(st.s / .6) * 100)}%`, W / 2, yy + 58);
+  return cv;
+}
+async function lkMake() {
+  const out = $("#lkOut"), go = $("#lkGo"); go.disabled = true; out.innerHTML = `<p class="snote" style="margin:0">${U("Developing your photos…|正在冲洗照片…")}</p>`;
+  try { const b = await Promise.all(LK.f.map(lkBitmap)), st = lkStats(b); await lkFonts(); LK.card = drawCard(b, st, AE[aesth(st)]).toDataURL("image/png"); lkShow(); burst(innerWidth / 2, innerHeight * .5, 16); beep(880, .12); }
+  catch (e) { out.innerHTML = `<p class="snote" style="margin:0">${U("Something went wrong. Try other photos.|出了点问题,换几张照片试试。")}</p>`; }
+  go.disabled = LK.f.filter(Boolean).length < 6;
+}
+function lkShow() {
+  $("#lkOut").innerHTML = `<img src="${LK.card}" alt="${U("Your card|你的卡片")}"><div class="lkbar"><button id="lkSave">${U("Save card|保存卡片")}</button><button class="alt" id="lkAgain">${U("Change photos|换照片")}</button></div><p class="snote" style="margin:0">${U("On a phone, press and hold the card to save it.|手机上长按卡片即可保存。")}</p>`;
+  $("#lkSave").onclick = lkSave; $("#lkAgain").onclick = () => { LK.u.forEach(u => u && URL.revokeObjectURL(u)); LK.f.fill(null); LK.u.fill(null); LK.card = null; LK.at = null; $("#lkOut").innerHTML = ""; lkSlots(); $("#lk").scrollIntoView({behavior: "smooth"}); $("#fileIn").click(); };
+}
+async function lkSave() {
+  const blob = await (await fetch(LK.card)).blob(), f = new File([blob], "little-play-club-card.png", {type: "image/png"});
+  try { if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: "小小游乐部"}); return; } } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ===== start =====
+render(); { const h = location.hash.slice(1); if (COL[h]) openPage(h); }
+setTimeout(() => say(greet()), 500);
+setInterval(() => { if (!busy && !open) say(pick(t("idle"))); }, 7000);
+</script>
+</body>
+</html>
